@@ -88,6 +88,9 @@
   $(".gnb").addEventListener("click", e => { const t = e.target.closest("[data-c]"); if (!t) return; show(t.dataset.c); scrollBy({ top: $("#pick").getBoundingClientRect().top - hd.offsetHeight }); });
   more.addEventListener("click", () => { show(on, true); $$("#grid .open")[FIRST].focus({ preventScroll: true }); });
   show(CATS[0]);
+  // 카테고리를 누르자마자 사진이 보이도록, 상품 구간이 가까워지면 첫 사진들을 미리 받아 둔다
+  new IntersectionObserver((e, io) => { if (!e[0].isIntersecting) return; io.disconnect();
+    CATS.flatMap(c => of(c).slice(0, FIRST)).forEach(p => { new Image().src = p.img; }); }, { rootMargin: "600px" }).observe($("#pick"));
 
   // PC 특가 줄은 화살표로 넘긴다
   const rail = $("#deal"), go = $$("[data-go]");
