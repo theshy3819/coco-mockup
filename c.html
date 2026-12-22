@@ -4,70 +4,88 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<title>COCO 홈 시안 C, 혜택 먼저</title>
+<title>COCO 홈 시안 C, 쇼윈도</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="css/base.css">
-<link rel="stylesheet" href="css/c.css">
+<link rel="stylesheet" href="css/c.css?v=2">
 </head>
 <body>
-<nav class="mock" aria-label="시안 전환"><a href="index.html">비교</a><a href="a.html">A 비움</a><a href="b.html">B 매거진</a><a href="c.html" aria-current=page>C 혜택</a><button data-reset>혜택 초기화</button></nav>
-<header class="hd"><div class="in">
+<nav class="mock" aria-label="시안 전환"><a href="index.html">비교</a><a href="a.html">A 비움</a><a href="b.html">B 매거진</a><a href="c.html" aria-current=page>C 쇼윈도</a><button data-reset>혜택 초기화</button></nav>
+<header class="hd over">
+  <button class="ib mn" data-icon="menu" data-soon aria-label="메뉴"></button>
   <a href="c.html" data-logo aria-label="COCO 홈"></a>
-  <button class="find" data-icon="search" data-soon><span>가방, 코트, 머플러 검색</span></button>
+  <nav class="gnb" aria-label="카테고리"></nav>
+  <button class="ib" data-icon="search" data-soon aria-label="검색"></button>
   <button class="ib" data-icon="bag" data-soon aria-label="장바구니"></button>
-</div></header>
+  <button class="ib" data-icon="user" data-soon aria-label="마이"></button>
+</header>
 <main>
-  <aside class="wallet" aria-label="내 혜택">
-    <div class="ring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="51"/><circle class="v" cx="60" cy="60" r="51" pathLength="100"/></svg>
-      <p><span id="wT">받을 수 있는 혜택</span><b class="num" id="wN">40,000원</b></p></div>
-    <ul>
-      <li><div><b>첫 구매 10% 쿠폰</b><span>최대 30,000원</span></div><button class="btn" data-claim="coupon">받기</button></li>
-      <li><div><b>가입 적립금 10,000원</b><span>10만원 이상 주문에 사용</span></div><button class="btn" data-claim="points">받기</button></li>
-      <li><div><b>무료배송</b><span>모든 상품, 조건 없음</span></div><em>적용 중</em></li>
+  <section class="hero" aria-label="겨울 컬렉션">
+    <button data-soon><img src="assets/hero-02.webp" alt="의자에 걸친 카멜색 울 코트" width="1200" height="1200" fetchpriority="high"><span><b role="heading" aria-level="1">올겨울은 카멜</b>울 코트와 스웨이드 부츠 보기</span></button>
+    <button data-soon class="pc"><img src="assets/hero-01.webp" alt="검은 가죽 가방과 로퍼" width="1200" height="1200" loading="lazy"><span><b role="heading" aria-level="2">매일 드는 검정</b>레더 백과 로퍼 보기</span></button>
+  </section>
+  <button class="cpn" data-claim="coupon" data-got="쿠폰 적용 중, 지금 보이는 가격이 쿠폰가예요">첫 구매 10% 쿠폰 받기</button>
+
+  <section class="pick" id="pick">
+    <h2>매일 손이 가는 상품</h2>
+    <div class="cats" role="tablist" aria-label="상품 카테고리"></div>
+    <div id="panel" role="tabpanel"><ul class="boxes" id="grid"></ul><button class="more" id="more"></button></div>
+  </section>
+
+  <section class="deal">
+    <div class="hd2"><h2>연말 특가</h2><span class="num" data-timer></span></div>
+    <ul class="rail" id="deal"></ul>
+  </section>
+
+  <section class="mag">
+    <h2>COCO 매거진</h2>
+    <ul class="rail">
+      <li><button data-soon><img src="assets/edit-02.webp" alt="" width="1200" height="800" loading="lazy"><b>20만원 아래 선물</b><span>포장까지 무료로 보내 드려요</span></button></li>
+      <li><button data-soon><img src="assets/edit-01.webp" alt="" width="1200" height="800" loading="lazy" style="object-position:92% 50%"><b>주말에는 니트와 데님</b><span>편한데 단정해 보이는 조합</span></button></li>
+      <li><button data-soon><img src="assets/hero-03.webp" alt="" width="1200" height="1200" loading="lazy"><b>시계 하나로 끝내기</b><span>메탈과 가죽 스트랩 고르는 법</span></button></li>
     </ul>
-  </aside>
-  <div class="feed">
-    <section class="deal"><div class="hd2"><h1>연말 특가</h1><span class="num" data-timer></span></div><ul class="rail" data-cards="deal"></ul></section>
-    <section class="budget"><h2>예산 안에서 고르기</h2>
-      <div class="chips" id="chips" role="group" aria-label="예산"></div>
-      <p class="note" id="bNote" aria-live="polite"></p>
-      <ul class="grid" id="grid"></ul></section>
-  </div>
+  </section>
 </main>
 <footer class="foot"><span data-logo></span>
   <p>전 상품 무료배송, 결제 후 2~3영업일 안에 출고</p>
   <p>받은 날부터 7일 안에 교환과 반품 신청</p>
   <p>디자인 목업입니다. 상품, 가격, 사진, 혜택은 모두 샘플입니다.</p>
 </footer>
-<div class="stick"><p id="stT"></p><button class="btn gain" data-claim="all">한 번에 받기</button></div>
-<nav class="tabbar" aria-label="하단 메뉴">
-  <button data-icon="home" aria-current="page"><span>홈</span></button><button data-icon="menu" data-soon><span>카테고리</span></button>
-  <button data-icon="heart" data-soon><span>찜</span></button><button data-icon="user" data-soon><span>마이</span></button>
-</nav>
-<script src="js/data.js"></script>
+<script src="js/data.js?v=2"></script>
 <script src="js/app.js"></script>
 <script>
 (() => {
-  const { P, R, $, $$, card, coupon, won } = COCO, MAX = R.couponMax + R.points;
-  const B = [["전체", 1e9], ["10만원 이하", 1e5], ["20만원 이하", 2e5], ["30만원 이하", 3e5], ["40만원 이하", 4e5]];
-  let on = 0;
-  $("#chips").innerHTML = B.map((b, i) => `<button data-b="${i}" aria-pressed="${!i}">${b[0]}</button>`).join("");
-  // 예산은 쿠폰을 받았으면 쿠폰가로, 아니면 판매가로 거른다. 쿠폰 덕분에 들어온 상품 수를 알려 준다
-  const draw = () => { const S = COCO.S, lim = B[on][1], fin = p => p.price - (S.coupon ? coupon(p) : 0);
-    const list = P.filter(p => fin(p) <= lim), more = P.filter(p => p.price > lim && p.price - coupon(p) <= lim).length;
-    $("#grid").innerHTML = list.map(card).join("");
-    $("#bNote").textContent = !on ? `상품 ${list.length}개` : S.coupon ? `${list.length}개${more ? `, 쿠폰 덕분에 ${more}개 늘었어요` : ""}` : `${list.length}개${more ? `, 쿠폰을 받으면 ${more}개 더 살 수 있어요` : ""}`; };
-  $$("[data-b]").forEach(b => b.addEventListener("click", () => { on = +b.dataset.b; $$("[data-b]").forEach(x => x.setAttribute("aria-pressed", x === b)); draw(); }));
-  let had = null;
-  const sync = () => { const S = COCO.S, got = (S.coupon ? R.couponMax : 0) + (S.points ? R.points : 0);
-    $(".ring .v").style.strokeDashoffset = 100 - got / MAX * 100;
-    $("#wT").textContent = got ? "받은 혜택 최대" : "받을 수 있는 혜택"; $("#wN").textContent = won(got || MAX);
-    $(".wallet").classList.toggle("on", !!got);
-    $("#stT").innerHTML = got === MAX ? `<b>최대 ${won(MAX)} 혜택 적용 중</b>` : `아직 <b>최대 ${won(MAX - got)}</b> 더 아낄 수 있어요`;
-    $(".stick").classList.toggle("done", got === MAX);
-    if (had !== !!S.coupon) { had = !!S.coupon; draw(); } };
-  document.addEventListener("coco", sync); sync();
+  const { P, $, $$, byId, card } = COCO, FIRST = 4;
+  const NEW = "w1 b7 s3 a6 w5 b3 s1 a10".split(" ").map(byId);
+  const CATS = ["신상품", ...new Set(P.map(p => p.cat))], of = c => c === "신상품" ? NEW : P.filter(p => p.cat === c);
+  // 폭이 좁은 상품은 네모를 꽉 채우고, 옆으로 긴 상품은 자르지 않고 배경만 위아래로 늘린다
+  const CROP = new Set("b2 b3 b7 b8 w1 w3 w4 w5 w6 w8 w10 a1 a3 a9 a10".split(" "));
+  const box = p => card(p).replace('class="ph"', `class="ph${CROP.has(p.id) ? " crop" : ""}" style="background-image:url(${p.img})"`);
+  const hd = $(".hd"), cats = $(".cats"), grid = $("#grid"), more = $("#more");
+
+  cats.innerHTML = CATS.map((c, i) => `<button role="tab" id="t${i}" aria-controls="panel" data-c="${c}">${c}</button>`).join("");
+  $(".gnb").innerHTML = CATS.map(c => `<button data-c="${c}">${c}</button>`).join("");
+  $("#deal").innerHTML = P.filter(p => p.orig).sort((a, b) => a.price / a.orig - b.price / b.orig).map(box).join("");
+
+  let on = "";
+  const show = (c, all) => { const l = of(c); on = c;
+    grid.innerHTML = l.slice(0, all ? l.length : FIRST).map(box).join("");
+    more.hidden = all || l.length <= FIRST; more.textContent = `${c} ${l.length}개 모두 보기`;
+    $$("[role=tab]").forEach(t => { const s = t.dataset.c === c; t.setAttribute("aria-selected", s); t.tabIndex = s ? 0 : -1; if (s) $("#panel").setAttribute("aria-labelledby", t.id); });
+    if (!all) { grid.classList.remove("in"); void grid.offsetWidth; grid.classList.add("in"); } };
+  // 목록을 내려 보던 중에 카테고리를 바꾸면 새 목록의 첫 줄부터 보여 준다
+  const top = () => grid.getBoundingClientRect().top - hd.offsetHeight - cats.offsetHeight;
+  cats.addEventListener("click", e => { const t = e.target.closest("[data-c]"); if (!t) return; show(t.dataset.c); if (top() < 0) scrollBy({ top: top(), behavior: "instant" }); });
+  cats.addEventListener("keydown", e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!d) return;
+    const t = $$("[role=tab]"), n = t[(CATS.indexOf(on) + d + t.length) % t.length]; n.focus(); n.click(); });
+  $(".gnb").addEventListener("click", e => { const t = e.target.closest("[data-c]"); if (!t) return; show(t.dataset.c); scrollBy({ top: $("#pick").getBoundingClientRect().top - hd.offsetHeight }); });
+  more.addEventListener("click", () => { show(on, true); $$("#grid .open")[FIRST].focus({ preventScroll: true }); });
+  show(CATS[0]);
+
+  // 사진 위에서는 투명한 머리글, 사진을 지나면 흰 바탕
+  const head = () => hd.classList.toggle("over", $(".hero").getBoundingClientRect().bottom > hd.offsetHeight);
+  addEventListener("scroll", head, { passive: true }); addEventListener("resize", head); head();
 })();
 </script>
 </body>
