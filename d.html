@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" media="print" onload="this.media='all'" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="css/base.css?v=3">
-<link rel="stylesheet" href="css/d.css?v=8">
+<link rel="stylesheet" href="css/d.css?v=9">
 </head>
 <body>
 <nav class="mock" aria-label="시안 전환"><a href="index.html">비교</a><a href="a.html">A 비움</a><a href="b.html">B 매거진</a><a href="c.html">C 쇼윈도</a><a href="d.html" aria-current=page>D 드레스룸</a><button data-reset>초기화</button></nav>
@@ -39,14 +39,14 @@
   </section>
 
   <section class="sec" id="celeb">
-    <div class="top"><h2>Celeb style</h2><small>샘플 사진</small></div>
-    <ul class="celeb" id="looks"></ul>
+    <div class="top"><div><h2>Celeb style</h2><p>셀럽이 입은 제품<small>샘플</small></p></div>
+      <div class="arr"><button data-go="-1" aria-label="이전 상품"></button><button data-go="1" aria-label="다음 상품"></button></div></div>
+    <ul class="rail" id="celebRail"></ul>
   </section>
 
   <section class="sec" id="brand">
     <h2>브랜드별로 보기</h2>
-    <div class="tt names" id="brands" role="group" aria-label="브랜드 고르기"></div>
-    <p class="about" id="about"></p>
+    <div class="brands" id="brands" role="group" aria-label="브랜드 고르기"></div>
     <ul class="boxes four" id="brandGrid"></ul><button class="more" id="brandMore"></button>
   </section>
 
@@ -131,42 +131,33 @@
   new IntersectionObserver((e, io) => { if (!e[0].isIntersecting) return; io.disconnect();
     CATS.flatMap(c => of(c).slice(0, FIRST)).forEach(p => { new Image().src = p.img; }); }, { rootMargin: "200px" }).observe(grid);
 
-  /* ---------- 연말 특가 ---------- */
-  const rail = $("#rail"), go = $$("[data-go]");
-  rail.innerHTML = P.filter(p => p.orig).sort((a, b) => a.price / a.orig - b.price / b.orig).map(box).join("");
-  const ends = () => { go[0].disabled = rail.scrollLeft < 4; go[1].disabled = rail.scrollLeft + rail.clientWidth > rail.scrollWidth - 4; };
-  go.forEach(b => { b.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>';
-    b.addEventListener("click", () => rail.scrollBy({ left: b.dataset.go * rail.clientWidth * .7, behavior: "smooth" })); });
-  rail.addEventListener("scroll", ends, { passive: true });
-
-  /* ---------- Celeb style: 사진 한 장에 그 차림의 상품. 실제 착용 사진은 사용 허락을 받은 것으로 바꿔 넣는다 ---------- */
-  const LOOKS = [["공항 가는 날", "hero-02", "w1 s3 a6", "62% 0", "의자에 걸친 카멜색 코트와 스웨이드 부츠"], ["촬영 없는 날", "edit-01", "w3 b2 s1", "88% 50%", "크림색 니트, 데님, 가죽 토트백, 흰 스니커즈"], ["시사회 가는 날", "hero-01", "b7 s2 w5", "34% 0", "검정 가죽 가방과 로퍼"]];
-  $("#looks").innerHTML = LOOKS.map(([name, img, ids, pos, alt]) => `<li><figure><img src="assets/${img}.webp" alt="${alt}" width="1200" height="1200" loading="lazy" style="object-position:${pos}"><figcaption>${name}</figcaption></figure>
-    <ul>${ids.split(" ").map(id => row(byId(id))).join("")}</ul><button class="set" data-soon>함께 담기 <span data-set="${ids}"></span></button></li>`).join("");
-  const sums = () => $$("[data-set]").forEach(el => { const s = el.dataset.set.split(" ").reduce((a, id) => a + byId(id).price, 0), c = COCO.S.coupon ? Math.min(Math.floor(s * R.couponRate / 10) * 10, R.couponMax) : 0;
-    el.innerHTML = `<b class="num${c ? " now" : ""}">${won(s - c)}</b>`; });
+  /* ---------- 옆으로 넘기는 한 줄: 연말 특가, Celeb style ---------- */
+  $("#rail").innerHTML = P.filter(p => p.orig).sort((a, b) => a.price / a.orig - b.price / b.orig).map(box).join("");
+  // 셀럽이 입은 제품을 직접 골라 넣는 자리. 지금은 샘플이다. 상품 번호만 바꾸면 된다
+  $("#celebRail").innerHTML = "w1 b7 s4 a9 w6 b3 s2 a3".split(" ").map(byId).map(box).join("");
+  const rails = $$(".rail").map(rail => { const go = $$("[data-go]", rail.parentElement);
+    const ends = () => { go[0].disabled = rail.scrollLeft < 4; go[1].disabled = rail.scrollLeft + rail.clientWidth > rail.scrollWidth - 4; };
+    go.forEach(b => { b.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>';
+      b.addEventListener("click", () => rail.scrollBy({ left: b.dataset.go * rail.clientWidth * .7, behavior: "smooth" })); });
+    rail.addEventListener("scroll", ends, { passive: true }); return ends; }), ends = () => rails.forEach(f => f());
 
   /* ---------- 브랜드별, 가격대별: 이름을 누르면 그 자리에서 상품이 바뀐다 ---------- */
-  const group = (tab, grid, more, names, of, draw, first, after) => { let on = "";
-    tabs($(tab), names);
+  const group = (tab, grid, more, names, of, draw, first, face = n => `<span data-t="${n}">${n}</span>`) => { let on = "";
+    $(tab).innerHTML = names.map(n => `<button data-v="${n}">${face(n)}</button>`).join("");
     const show = (n, all) => { const l = of(n); on = n;
       $(grid).innerHTML = l.slice(0, all ? l.length : first).map(draw).join("");
       $$("button", $(tab)).forEach(b => b.setAttribute("aria-pressed", b.dataset.v === n));
-      $(more).hidden = all || l.length <= first; $(more).textContent = `${n} 상품 ${l.length}개 모두 보기`; after && after(n);
+      $(more).hidden = all || l.length <= first; $(more).textContent = `${n} 상품 ${l.length}개 모두 보기`;
       if (!all) { $(grid).classList.remove("in"); void $(grid).offsetWidth; $(grid).classList.add("in"); } };
     $(tab).addEventListener("click", e => { const b = e.target.closest("button"); if (b) show(b.dataset.v); });
     $(more).addEventListener("click", () => { show(on, true); $$(".open", $(grid))[first].focus({ preventScroll: true }); });
     show(names[0]); };
-  // 자체 브랜드의 샘플 이름. 실제 브랜드가 정해지면 이름, 소개, 상품 번호만 바꾼다
+  // 자체 브랜드의 샘플 이름. 실제 브랜드가 정해지면 이름과 상품 번호만 바꾼다
   const BRANDS = {
-    Atelier: ["코트와 재킷, 선이 단정한 옷", "w6 w1 w5 w10 w8"],
-    Leather: ["오래 들수록 자연스러워지는 가죽", "b3 b6 b11 b2 b7 b4 a13 a5 a15 a8"],
-    Knit: ["포근한 겨울 니트와 머플러", "w3 a6 w4 a14"],
-    Walk: ["하루 종일 신어도 편한 신발", "s4 s8 s3 s2 s7"],
-    Jewel: ["매일 하기 좋은 작은 반짝임", "a10 a12 a11 a3 a2 a9 a1"],
-    Daily: ["가볍게 들고 신는 평일의 기본", "b8 s1 b5 s6"],
+    Atelier: ["아틀리에", "w6 w1 w5 w10"], Leather: ["레더", "b7 b2 b4"], Knit: ["니트", "w3 a6 w4 a14"], Walk: ["워크", "s4 s8 s3 s2 s7"], Jewel: ["주얼", "a10 a12 a11 a3"],
+    Petit: ["쁘띠", "b3 b6 b11"], Basic: ["베이직", "w8 s1 a8"], Daily: ["데일리", "b8 b5 s6"], Hour: ["아워", "a1 a9 a2"], Pocket: ["포켓", "a5 a13 a15"],
   };
-  group("#brands", "#brandGrid", "#brandMore", Object.keys(BRANDS), n => BRANDS[n][1].split(" ").map(byId), box, 4, n => { $("#about").textContent = BRANDS[n][0]; });
+  group("#brands", "#brandGrid", "#brandMore", Object.keys(BRANDS), n => BRANDS[n][1].split(" ").map(byId), box, 4, n => `<b>${n}</b><span>${BRANDS[n][0]}</span>`);
   const BANDS = { "10만원 아래": [0, 1e5], "10만원대": [1e5, 2e5], "20만원대": [2e5, 3e5], "30만원 이상": [3e5, Infinity] };
   group("#bands", "#bandGrid", "#bandMore", Object.keys(BANDS), n => P.filter(p => p.price >= BANDS[n][0] && p.price < BANDS[n][1]).sort((a, b) => a.price - b.price), card, 6);
 
@@ -178,7 +169,7 @@
     seen = [id, ...seen.filter(x => x !== id)].slice(0, 3); $("#seen").hidden = false; $("#seen ul").innerHTML = seen.map(x => row(byId(x))).join(""); });
 
   /* ---------- 혜택 문구와 현재 위치 ---------- */
-  const sync = () => { $("#promo").innerHTML = COCO.S.points ? `적립금 <b>${won(R.points)}</b>` : `가입하면 적립금 <b>${won(R.points)}</b>`; sums(); };
+  const sync = () => { $("#promo").innerHTML = COCO.S.points ? `적립금 <b>${won(R.points)}</b>` : `가입하면 적립금 <b>${won(R.points)}</b>`; };
   document.addEventListener("coco", sync); sync();
   const nav = $$(".tabs a"), secs = nav.map(a => $(a.getAttribute("href")));
   let at = -1;
