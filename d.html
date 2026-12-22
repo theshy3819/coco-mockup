@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" media="print" onload="this.media='all'" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="css/base.css?v=3">
-<link rel="stylesheet" href="css/d.css?v=10">
+<link rel="stylesheet" href="css/d.css?v=11">
 </head>
 <body>
 <nav class="mock" aria-label="시안 전환"><a href="index.html">비교</a><a href="a.html">A 비움</a><a href="b.html">B 매거진</a><a href="c.html">C 쇼윈도</a><a href="d.html" aria-current=page>D 드레스룸</a><button data-reset>초기화</button></nav>
@@ -94,20 +94,6 @@
   const CROP = new Set("b2 b3 b7 b8 w1 w3 w4 w5 w6 w8 w10 a1 a3 a9 a10".split(" "));
   const box = p => card(p).replace('class="ph"', `class="ph${CROP.has(p.id) ? " crop" : ""}" style="background-image:url(${p.img})"`);
 
-  /* ---------- 머리글: 혜택 줄과 탭은 늘 고정. 검색창은 내리면 숨고, 조금만 올려도 다시 나온다 ---------- */
-  const hd = $(".hd"), tuck = v => hd.classList.toggle("up", v);
-  let y0 = scrollY, moving = 0;
-  const turn = () => { if (moving) return;
-    const y = Math.min(Math.max(scrollY, 0), document.documentElement.scrollHeight - innerHeight);
-    if (y < 120) tuck(false); else if (y > y0 + 6) tuck(true); else if (y < y0 - 6) tuck(false); else return;
-    y0 = y; };
-  addEventListener("scroll", turn, { passive: true });
-  $(".srch").addEventListener("focusin", () => tuck(false));
-  // 탭으로 이동하는 동안에는 방향을 따지지 않는다. 도착 위치에서 제목이 검색창에 가리지 않게 한다
-  const glide = hide => { clearTimeout(moving); tuck(hide); const free = () => { clearTimeout(moving); moving = 0; y0 = scrollY; };
-    moving = setTimeout(free, 1200); addEventListener("scrollend", free, { once: true }); };
-  const jump = el => { glide(true); el.scrollIntoView(); };
-
   /* ---------- Best select: 직접 고른 순서. 판매량이 아니다 ---------- */
   const BEST = "w6 s4 a10 w3 b6 s8 a12 b2 w1 a6".split(" "), rank = p => (BEST.indexOf(p.id) + 1) || 99;
   const CATS = ["전체", ...new Set(P.map(p => p.cat))], of = c => P.filter(p => c === "전체" || p.cat === c).sort((a, b) => rank(a) - rank(b));
@@ -121,7 +107,7 @@
     const q = b.dataset.q, l = P.filter(p => p.name.includes(q)); on = "";
     grid.innerHTML = l.map(box).join(""); $$("button", cats).forEach((t, i) => { t.setAttribute("aria-selected", false); t.tabIndex = i ? -1 : 0; });
     mark(q); $("#found").innerHTML = `<b>${q}</b> 상품 ${l.length}개`; more.hidden = false; more.textContent = "전체 상품 보기";
-    jump($("#best")); });
+    $("#best").scrollIntoView(); });
   tabs(cats, CATS, 'role="tab" aria-controls="panel"');
   const show = (c, all) => { const l = of(c); on = c; mark("");
     grid.innerHTML = l.slice(0, all ? l.length : FIRST).map(box).join("");
@@ -203,7 +189,7 @@
     if (i === at) return; at = i;
     nav.forEach((a, k) => k === i ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"));
     const box = $(".tabs"); box.scrollTo({ left: nav[i].offsetLeft - (box.clientWidth - nav[i].offsetWidth) / 2, behavior: "smooth" }); };
-  nav.forEach((a, k) => a.addEventListener("click", e => { glide(k > 0); if (!k) { e.preventDefault(); scrollTo({ top: 0 }); } }));
+  nav[0].addEventListener("click", e => { e.preventDefault(); scrollTo({ top: 0 }); });
   addEventListener("scroll", spy, { passive: true }); addEventListener("resize", () => { spy(); ends(); }); spy(); ends();
 })();
 </script>

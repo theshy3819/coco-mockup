@@ -2,7 +2,7 @@
 :root {
   --ink: #33282c; --sub: #75686d; --line: #efe7e9; --tile: #f3eeee;
   --gain: #9c3b55; --gain-soft: #fbf3f4; --page: #f6f1f2;
-  --col: 768px; --pad: 18px; --promo: 48px; --find: 56px; --bar: 50px; --stuck: 98px;
+  --col: 768px; --pad: 18px; --promo: 48px; --find: 56px; --bar: 50px; --stuck: 154px;
 }
 body { background: var(--page); }
 .col { max-width: var(--col); min-width: 0; margin: 0 auto; padding-bottom: 57px; background: #fff; overflow-x: clip; }
@@ -13,22 +13,19 @@ body { background: var(--page); }
 .mock a[aria-current] { color: var(--ink); }
 .btn { background: var(--gain); }
 
-/* 머리글: 혜택 줄, 검색, 탭 세 단. 내려가면 검색창만 혜택 줄 뒤로 숨고, 올리면 다시 나온다. 자리는 그대로라 본문이 밀리지 않는다 */
-.hd { position: sticky; top: 0; z-index: 10; height: calc(var(--promo) + var(--find) + var(--bar)); pointer-events: none; }
-.hd > * { position: relative; pointer-events: auto; }
-.srch, .bar { background: #fff; transition: transform .32s var(--ease); }
-.hd.up .srch, .hd.up .bar { transform: translateY(calc(var(--find) * -1)); }
-.promo { z-index: 3; display: flex; align-items: center; gap: 14px; height: var(--promo); padding: 0 12px 0 var(--pad); background: var(--gain-soft); font-size: 14px; }
+/* 머리글: 혜택 줄, 검색, 탭 세 단이 함께 늘 고정된다 */
+.hd { position: sticky; top: 0; z-index: 10; background: #fff; }
+.promo { display: flex; align-items: center; gap: 14px; height: var(--promo); padding: 0 12px 0 var(--pad); background: var(--gain-soft); font-size: 14px; }
 .promo .logo { height: 16px; }
 .promo span { margin-left: auto; white-space: nowrap; }
 .promo b { color: var(--gain); font-weight: 700; }
 .promo button { position: relative; flex: none; min-height: 32px; padding: 0 14px; border-radius: 16px; background: #fff; color: var(--gain); font-size: 13px; font-weight: 600; }
 .promo button::after { content: ""; position: absolute; inset: -8px 0; }
 .promo button.got { padding: 0 6px; background: none; font-weight: 400; cursor: default; }
-.srch { z-index: 1; height: var(--find); padding: 8px var(--pad) 4px; }
+.srch { height: var(--find); padding: 8px var(--pad) 4px; }
 .find { width: 100%; height: 44px; padding: 0 16px; display: flex; align-items: center; gap: 10px; border-radius: 14px; background: #f7f4f5; color: var(--sub); }
 .find svg { width: 19px; }
-.bar { z-index: 2; display: flex; align-items: center; height: var(--bar); padding-right: calc(var(--pad) - 11px); border-bottom: 1px solid var(--line); }
+.bar { display: flex; align-items: center; height: var(--bar); padding-right: calc(var(--pad) - 11px); border-bottom: 1px solid var(--line); }
 .tabs { flex: 1; min-width: 0; display: flex; gap: 20px; height: 100%; padding: 0 24px 0 var(--pad); overflow-x: auto; scrollbar-width: none; mask: linear-gradient(90deg, #000 calc(100% - 24px), #0000); }
 .tabs a { position: relative; flex: none; display: flex; align-items: center; color: var(--sub); }
 .tabs a::after { content: ""; position: absolute; inset: auto 0 0; height: 2px; background: var(--gain); transform: scaleX(0); transition: transform .3s var(--ease); }
