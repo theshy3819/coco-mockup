@@ -1,0 +1,138 @@
+/* 시안 D 티켓: 첫 사진이 곧 쿠폰 한 장. 검정 머리글과 흰 카드로 구간을 나눈다 */
+:root { --night: #131417; --hd: 100px; --gut: 10px; --cut: 11px; }
+body { background: #f2f3f5; padding-bottom: 57px; }
+
+/* 글씨 탭: 고른 것만 진하게. 굵은 폭을 미리 잡아 옆 글자가 밀리지 않는다 */
+.tt { display: flex; gap: 20px; overflow-x: auto; scrollbar-width: none; }
+.tt > * { flex: none; display: flex; align-items: center; min-height: 44px; color: #73787e; white-space: nowrap; text-align: center; transition: color .2s var(--ease); }
+.tt span::after { content: attr(data-t); display: block; height: 0; overflow: hidden; visibility: hidden; font-weight: 700; }
+.tt [aria-pressed="true"], .tt [aria-current] { color: var(--ink); font-weight: 700; }
+
+.hd { position: sticky; top: 0; z-index: 10; background: var(--night); color: #fff; view-transition-name: hd; }
+.hd .in { display: flex; flex-wrap: wrap; align-items: center; column-gap: 14px; height: var(--hd); padding: 0 8px 0 18px; align-content: flex-start; }
+.hd .logo { height: 18px; }
+.find { flex: 1; min-width: 0; min-height: 40px; margin: 8px 0; padding: 0 14px; display: flex; align-items: center; gap: 8px; border-radius: 20px; background: #2b2d32; color: #c0c5cb; font-size: 14px; }
+.find svg { width: 18px; }
+#nav { order: 9; width: 100%; font-size: 16px; }
+#nav a { color: #a0a6ad; min-height: 42px; }
+#nav [aria-current] { color: #fff; }
+.hd :focus-visible { outline-color: #fff; }
+
+/* 티켓: 사진과 쿠폰이 한 장. 받으면 절취선이 살짝 벌어진다 */
+.hero { padding: 6px var(--gut) 0; background: linear-gradient(var(--night) 60%, transparent 60%); scroll-margin-top: 160px; }
+.ticket { max-width: 620px; margin: auto; }
+.photo { position: relative; height: clamp(290px, 47vh, 430px); overflow: hidden; border-radius: 26px 26px 0 0;
+  mask: radial-gradient(circle var(--cut) at 0 100%, #0000 97%, #000) 0 0 / 51% 100% no-repeat, radial-gradient(circle var(--cut) at 100% 100%, #0000 97%, #000) 100% 0 / 51% 100% no-repeat; }
+.photo img { height: 100%; object-fit: cover; object-position: 84% 50%; }
+.photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgb(48 28 14 / .74), rgb(48 28 14 / .4) 34%, transparent 62%); }
+h1 { position: absolute; z-index: 1; left: 24px; top: 24px; color: #fff; font-size: clamp(29px, 8.4vw, 36px); line-height: 1.24; font-weight: 700; letter-spacing: -.05em; }
+.stub { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 124px; padding: 20px 22px 20px 24px; border-radius: 0 0 26px 26px; background: var(--gain); color: #fff; transition: transform .5s var(--ease), background-color .3s, color .3s;
+  mask: radial-gradient(circle var(--cut) at 0 0, #0000 97%, #000) 0 0 / 51% 100% no-repeat, radial-gradient(circle var(--cut) at 100% 0, #0000 97%, #000) 100% 0 / 51% 100% no-repeat; }
+.stub::before { content: ""; position: absolute; inset: 0 20px auto; border-top: 2px dashed currentColor; opacity: .45; }
+.stub span { display: block; font-size: 14px; }
+.stub b { display: block; font-size: 36px; line-height: 1.2; font-weight: 800; letter-spacing: -.045em; }
+.stub .btn { flex: none; width: 74px; height: 74px; padding: 0; border-radius: 50%; background: #fff; color: var(--gain); font-size: 17px; font-weight: 700; }
+.torn .stub { transform: translateY(7px); background: #d9ebe2; color: #07573c; }
+.torn .stub b { font-size: 27px; }
+.stub .btn.got { font-size: 13px; background: #fff; }
+
+.quick { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; max-width: 620px; margin: 26px auto 0; padding: 0 calc(var(--gut) + 4px); font-size: 13px; text-align: center; }
+.quick img, .quick i { display: grid; place-items: center; width: 100%; aspect-ratio: 1; margin-bottom: 7px; border-radius: 32%; }
+.quick i { background: var(--night); color: #62d3a3; font-style: normal; font-weight: 800; font-size: 17px; letter-spacing: -.04em; }
+
+.panel { margin: 14px var(--gut) 0; padding: 22px 16px 28px; border-radius: 26px; background: #fff; scroll-margin-top: calc(var(--hd) + 12px); }
+.quick + .panel { margin-top: 26px; }
+h2 { font-size: 22px; line-height: 1.3; font-weight: 700; letter-spacing: -.035em; white-space: nowrap; }
+.hd2 { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.hd2 .tt { gap: 14px; font-size: 14px; }
+.cat { margin-bottom: 10px; font-size: 16px; }
+
+/* 순위: 1위가 네 칸을 차지한다 */
+.rank { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px 10px; }
+.rank .ph, .rail .ph { border-radius: 14px; }
+.rank .nm { margin-top: 8px; padding: 0; font-size: 13px; }
+.rank .price { white-space: nowrap; }
+.rank .price b { font-size: 14px; letter-spacing: -.03em; }
+.rank .price i { margin-right: 3px; font-size: 13px; letter-spacing: -.03em; }
+.rank .price small { font-size: 11px; }
+.rank .hrt { display: none; }
+.no { position: absolute; z-index: 2; left: 7px; top: 7px; min-width: 23px; height: 23px; padding: 0 6px; border-radius: 8px; background: var(--ink); color: #fff; font-size: 13px; line-height: 23px; font-weight: 700; text-align: center; }
+.rank .card:first-child { grid-column: span 2; grid-row: span 2; }
+.rank .card:first-child .open { height: 100%; display: flex; flex-direction: column; }
+.rank .card:first-child .ph { flex: 1; aspect-ratio: auto; min-height: 200px; position: relative; display: grid; align-items: center; border-radius: 18px; background-size: 100% 4000%; }
+.rank .card:first-child .ph::before, .rank .card:first-child .ph::after { content: ""; position: absolute; inset: -24px -24px 50%; background: inherit; filter: blur(12px); }
+.rank .card:first-child .ph::after { inset: 50% -24px -24px; background-position: 0 100%; }
+.rank .card:first-child img { position: relative; z-index: 1; height: auto; aspect-ratio: 1; transform: none; }
+.rank .card:first-child .no { left: 12px; top: 12px; min-width: 40px; height: 40px; border-radius: 13px; font-size: 22px; line-height: 40px; }
+.rank .card:first-child .nm { font-size: 15px; }
+.rank .card:first-child .price b { font-size: 20px; }
+.rank .card:first-child .price small { font-size: 12px; }
+
+.night { --gain: #62d3a3; --sub: #a7adb4; --ink: #fff; --tile: #26282d; background: var(--night); color: #fff; overflow: hidden; }
+.night .side p { color: var(--sub); font-size: 14px; }
+.night strong { display: block; margin: 10px 0 18px; font-size: 27px; line-height: 1.2; font-weight: 700; letter-spacing: -.02em; }
+.rail { display: flex; gap: 12px; margin: 0 -16px; padding: 0 16px; overflow-x: auto; scrollbar-width: none; scroll-snap-type: x proximity; scroll-padding: 0 16px; }
+.rail .card { flex: 0 0 42%; scroll-snap-align: start; }
+
+.look { display: grid; gap: 8px; margin-top: 8px; }
+.look > img { aspect-ratio: 5 / 4; object-fit: cover; object-position: 50% 20%; border-radius: 18px; }
+#looks { font-size: 14px; }
+.look .row:first-child { border-top: 0; }
+.look .row .ph { border-radius: 12px; }
+.sum { display: flex; align-items: baseline; justify-content: space-between; padding: 16px 0; border-top: 1px solid var(--ink); font-weight: 600; }
+.sum b { font-size: 23px; font-weight: 800; letter-spacing: -.03em; }
+.sum small { color: var(--sub); font-weight: 400; text-decoration: line-through; }
+.sum .now { color: var(--gain); }
+.look .btn { width: 100%; min-height: 54px; border-radius: 27px; font-size: 16px; }
+.foot { margin-top: 32px; padding-inline: 26px; border-top: 0; }
+.toast { bottom: 88px; border-radius: 22px; }
+
+@media (max-width: 370px) { .rank .card:not(:first-child) .price i { display: none; } }
+@media (max-width: 420px) { #look .hd2 { flex-direction: column; align-items: flex-start; gap: 0; } #looks { gap: 20px; font-size: 16px; } }
+@media (min-width: 960px) {
+  :root { --hd: 76px; --gut: max(40px, calc((100% - 1240px) / 2)); }
+  body { padding-bottom: 0; }
+  .hd .in { flex-wrap: nowrap; align-content: center; column-gap: 28px; padding: 0 calc(var(--gut) - 11px) 0 var(--gut); }
+  .hd .logo { height: 22px; }
+  #nav { order: 0; width: auto; gap: 28px; margin: 0 auto 0 16px; }
+  .find { flex: 0 1 300px; }
+  .hero { padding-top: 14px; }
+  .ticket { max-width: none; display: flex; }
+  .photo { flex: 1; height: 440px; border-radius: 30px 0 0 30px;
+    mask: radial-gradient(circle var(--cut) at 100% 0, #0000 97%, #000) 0 0 / 100% 51% no-repeat, radial-gradient(circle var(--cut) at 100% 100%, #0000 97%, #000) 0 100% / 100% 51% no-repeat; }
+  .photo img { object-position: 50% 62%; }
+  .photo::after { background: linear-gradient(90deg, rgb(48 28 14 / .5), transparent 60%); }
+  h1 { left: 48px; top: 44px; font-size: 52px; }
+  .stub { flex: 0 0 330px; flex-direction: column; align-items: flex-start; padding: 44px 36px 36px 42px; border-radius: 0 30px 30px 0;
+    mask: radial-gradient(circle var(--cut) at 0 0, #0000 97%, #000) 0 0 / 100% 51% no-repeat, radial-gradient(circle var(--cut) at 0 100%, #0000 97%, #000) 0 100% / 100% 51% no-repeat; }
+  .stub::before { inset: 22px auto 22px 0; border-top: 0; border-left: 2px dashed currentColor; }
+  .stub span { font-size: 16px; }
+  .stub b { margin: 4px 0 8px; font-size: 48px; }
+  .torn .stub { transform: translateX(8px); }
+  .torn .stub b { font-size: 34px; }
+  .stub .btn, .stub .btn.got { width: 100%; height: 58px; border-radius: 29px; font-size: 17px; }
+  .quick { gap: 28px; max-width: 860px; margin-top: 44px; font-size: 15px; }
+  .quick i { font-size: 28px; }
+  .quick + .panel { margin-top: 48px; }
+  .panel { margin-top: 24px; padding: 40px 44px 48px; border-radius: 32px; }
+  h2 { font-size: 30px; }
+  .hd2 .tt, #looks { gap: 26px; font-size: 16px; }
+  .cat { gap: 28px; margin: 4px 0 20px; font-size: 17px; }
+  .rank { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 28px 18px; }
+  .rank .nm { font-size: 14px; }
+  .rank .price b { font-size: 16px; }
+  .rank .price i { font-size: 15px; }
+  .rank .card:first-child .price i { font-size: 18px; }
+  .rank .card:first-child .nm { font-size: 17px; }
+  .rank .card:first-child .price b { font-size: 24px; }
+  .night { display: grid; grid-template-columns: 270px minmax(0, 1fr); gap: 36px; align-items: center; padding-right: 0; }
+  .night strong { margin: 28px 0 0; font-size: 34px; }
+  .rail { gap: 18px; margin: 0; padding: 0 44px 0 0; scroll-padding: 0; }
+  .rail .card { flex-basis: 212px; }
+  .look { grid-template-columns: 1.1fr 1fr; gap: 48px; align-items: center; margin-top: 20px; }
+  .look > img { aspect-ratio: 5 / 4; border-radius: 24px; object-position: 50% 12%; }
+  .look .row .ph { width: 92px; }
+  .look .row .price b { font-size: 18px; }
+  .foot { padding-inline: var(--gut); margin-top: 24px; }
+  .toast { bottom: 40px; }
+}

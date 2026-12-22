@@ -1,6 +1,6 @@
 /* 시안 비교 화면 */
 body { background: #eceef0; }
-header, main, footer { max-width: 1320px; margin-inline: auto; padding-inline: 20px; }
+header, main, footer { max-width: 1560px; margin-inline: auto; padding-inline: 20px; }
 header { padding-top: 40px; }
 h1 { font-size: 30px; line-height: 1.25; letter-spacing: -.04em; }
 header p { margin-top: 8px; max-width: 56ch; color: #4d5257; }
@@ -18,8 +18,9 @@ footer { padding-bottom: 48px; color: #5d6268; font-size: 13px; }
 @media (min-width: 1000px) {
   header { padding-top: 56px; }
   h1 { font-size: 40px; }
-  main { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px; padding-block: 36px 56px; }
+  main { grid-template-columns: repeat(2, minmax(0, 390px)); justify-content: space-evenly; gap: 56px 32px; padding-block: 36px 56px; }
   section { display: grid; grid-template-rows: subgrid; grid-row: span 5; row-gap: 0; justify-items: start; }
   .phone { display: block; width: 100%; max-width: 390px; margin-top: 20px; border-radius: 28px; overflow: hidden; background: #fff; border: 7px solid var(--ink); }
   .phone iframe { display: block; width: 390px; height: 800px; border: 0; transform-origin: 0 0; }   /* 항상 폰 폭으로 그리고 index.html 에서 축소한다 */
 }
+@media (min-width: 1240px) { main { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; } }

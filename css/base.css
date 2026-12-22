@@ -24,8 +24,8 @@ svg { display: block; flex: none; }
 .num { font-variant-numeric: tabular-nums; }
 
 /* 시안 전환 띠: 디자인이 아니라 목업 도구. 비교 화면(iframe) 안에서는 숨긴다 */
-.mock { display: flex; align-items: center; gap: 2px; padding: 0 8px; background: #2b2e33; color: #c9cdd2; font-size: 13px; }
-.mock a, .mock button { min-height: 40px; padding: 0 9px; display: flex; align-items: center; white-space: nowrap; }
+.mock { display: flex; align-items: center; padding: 0 6px; overflow-x: auto; scrollbar-width: none; background: #2b2e33; color: #c9cdd2; font-size: 13px; }
+.mock a, .mock button { flex: none; min-height: 40px; padding: 0 8px; display: flex; align-items: center; white-space: nowrap; }
 .mock a[aria-current] { color: #fff; font-weight: 700; }
 .mock button { margin-left: auto; }
 .framed .mock { display: none; }
