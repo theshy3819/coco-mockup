@@ -32,7 +32,7 @@ window.PRODUCTS = [
   ["a14", "울 비니 그레이", "소품", 58000, 68000, "acc-14"],
 ].map(([id, name, cat, price, orig, img]) => ({ id, name, cat, price, orig, img: `assets/${img}.webp` }));
 
-// 혜택 규칙 (clement의 첫 구매 쿠폰, 적립금, 특가 종료일 구조를 옮긴 샘플 값)
+// 혜택 규칙: 첫 구매 쿠폰, 가입 적립금, 특가 종료일 (샘플 값)
 window.RULE = {
   couponRate: 0.1, couponMax: 30000,        // 첫 구매 10%, 최대 3만원
   points: 10000, pointsMin: 100000,         // 가입 적립금, 10만원 이상 주문에 사용
