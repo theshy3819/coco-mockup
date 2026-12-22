@@ -3,7 +3,6 @@
   --ink: #33282c; --sub: #75686d; --line: #efe7e9; --tile: #f3eeee;
   --gain: #9c3b55; --gain-soft: #fbf3f4; --page: #f6f1f2;
   --col: 768px; --pad: 18px; --promo: 48px; --stuck: 102px;
-  --serif: "Gowun Batang", "Pretendard Variable", Pretendard, serif;
 }
 body { background: var(--page); }
 .col { max-width: var(--col); min-width: 0; margin: 0 auto; padding-bottom: 57px; background: #fff; overflow-x: clip; }
@@ -42,7 +41,7 @@ body { background: var(--page); }
 .hero button { position: relative; display: block; width: 100%; height: clamp(340px, calc(100svh - 352px), 620px); overflow: hidden; background: #ddd1cf; }
 .hero img { position: absolute; inset: 0; height: 100%; object-fit: cover; object-position: 50% 100%; }
 .hero span { position: absolute; left: 24px; top: 28px; font-size: 15px; }
-.hero b { display: block; margin-bottom: 10px; font: 400 clamp(32px, 9vw, 38px)/1.32 var(--serif); letter-spacing: -.045em; }
+.hero b { display: block; margin-bottom: 10px; font-size: clamp(31px, 8.8vw, 37px); line-height: 1.32; font-weight: 500; letter-spacing: -.05em; }
 
 /* 쿠폰: 연한 표 한 장. 떼어 내는 쪽만 색을 채운다 */
 .cpn { --cut: 9px; --stub: 96px; position: relative; display: flex; margin: 16px var(--pad) 0; border-radius: 18px; background: var(--gain-soft); overflow: hidden;
@@ -58,8 +57,8 @@ body { background: var(--page); }
 .cpn button:focus-visible { outline-color: #fff; outline-offset: -5px; }
 
 .sec { padding: 60px var(--pad) 0; scroll-margin-top: calc(var(--stuck) - 24px); }
-h2 { font: 700 25px/1.35 var(--serif); letter-spacing: -.04em; white-space: nowrap; }
-.sheet h2 { font-family: inherit; font-weight: 600; white-space: normal; }
+h2 { font-size: 24px; line-height: 1.35; font-weight: 600; letter-spacing: -.04em; white-space: nowrap; }
+.sheet h2 { white-space: normal; }
 .top { margin-bottom: 12px; }
 
 /* 상품 사진. 정사각 사진의 맨 위와 맨 아래 줄을 늘여 3:4 바탕을 잇는다 */
@@ -122,7 +121,7 @@ h2 { font: 700 25px/1.35 var(--serif); letter-spacing: -.04em; white-space: nowr
   .hero button { height: clamp(420px, calc(100svh - 384px), 620px); }
   .hero img { object-position: 60% 60%; }
   .hero span { left: 44px; top: 52px; font-size: 16px; }
-  .hero b { margin-bottom: 14px; font-size: 46px; }
+  .hero b { margin-bottom: 14px; font-size: 44px; }
   .cpn { --stub: 148px; --cut: 11px; margin-top: 20px; border-radius: 20px; }
   .cpn p { padding: 20px 16px 20px 30px; }
   .cpn b { font-size: 20px; }
@@ -130,7 +129,7 @@ h2 { font: 700 25px/1.35 var(--serif); letter-spacing: -.04em; white-space: nowr
   .cpn small { margin-left: 4px; font-size: 14px; }
   .cpn button { font-size: 16px; }
   .sec { padding-top: 84px; }
-  h2 { font-size: 32px; }
+  h2 { font-size: 30px; }
   .top { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-bottom: 20px; }
   .tt { gap: 22px; margin: 0; padding: 0; }
   .boxes { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px 14px; }
@@ -154,7 +153,7 @@ h2 { font: 700 25px/1.35 var(--serif); letter-spacing: -.04em; white-space: nowr
 @media (min-width: 960px) {
   :root { --col: 880px; --pad: 36px; }
   .hero span { left: 52px; top: 60px; }
-  .hero b { font-size: 52px; }
+  .hero b { font-size: 50px; }
 }
 
 /* PC 좌우 칸: 화면이 넓을 때만 보이고, 스크롤해도 따라온다 */
@@ -168,7 +167,7 @@ h2 { font: 700 25px/1.35 var(--serif); letter-spacing: -.04em; white-space: nowr
   .box { padding: 20px; border-radius: 20px; background: #fff; }
   .box h3 { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 8px; font-size: 15px; font-weight: 700; }
   .box h3 small { color: var(--sub); font-size: 12px; font-weight: 400; }
-  .join h2 { font-size: 21px; line-height: 1.42; }
+  .join h2 { font-size: 20px; line-height: 1.42; }
   .join dl { margin: 14px 0 16px; font-size: 14px; }
   .join dl div { display: flex; align-items: center; justify-content: space-between; min-height: 46px; border-top: 1px solid var(--line); }
   .join dl div:first-child { border-top: 0; }
