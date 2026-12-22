@@ -1,0 +1,48 @@
+/* 시안 B 매거진: 큰 글자 메뉴, 사진 한 장에 상품 세 줄 */
+.hd .in { display: flex; justify-content: space-between; align-items: center; padding: 6px 6px 0 var(--pad); }
+.tools { display: flex; }
+.big { display: flex; flex-wrap: wrap; gap: 0 3.4vw; padding: 6px var(--pad) 16px; }
+.big button { min-height: 44px; font-size: min(8vw, 40px); line-height: 1.3; font-weight: 700; letter-spacing: -.045em; }
+@media (hover: hover) { .big:hover button:not(:hover) { color: #a9aeb4; } }
+
+.cover { position: relative; color: #fff; background: #1b1917; }
+.cover img { aspect-ratio: 4 / 5; object-fit: cover; }
+.cover div { position: absolute; inset: auto 0 0; padding: 90px var(--pad) 24px; background: linear-gradient(transparent, rgb(12 11 10 / .72)); }
+.cover h1 { font-size: 36px; line-height: 1.2; font-weight: 700; letter-spacing: -.045em; }
+.cover p { margin-top: 8px; }
+
+.story { padding-top: 48px; }
+.story > img { aspect-ratio: 4 / 3; object-fit: cover; }
+.story > img[src*="hero-01"] { object-position: 50% 8%; }
+.story > img[src*="hero-02"] { object-position: 50% 62%; }
+.story h2 { padding: 18px var(--pad) 0; font-size: 23px; line-height: 1.3; letter-spacing: -.035em; }
+.story h2 span { font-size: 14px; font-weight: 500; letter-spacing: 0; color: var(--sub); margin-left: 6px; }
+.story > p { padding: 4px var(--pad) 14px; color: var(--sub); }
+.story > ul { padding: 0 var(--pad); }
+
+.tear { margin-top: 56px; padding: 26px var(--pad) 28px; background: var(--gain); color: #fff; }
+.tear .pct { font-size: 132px; line-height: .92; font-weight: 800; letter-spacing: -.07em; margin-left: -6px; }
+.tear h2 { margin-top: 18px; font-size: 22px; letter-spacing: -.03em; }
+.tear div p { margin-top: 4px; max-width: 34ch; color: #d7e8df; }
+.tear .btn { width: 100%; margin-top: 20px; background: #fff; color: var(--gain); font-weight: 700; }
+.tear .btn.got { background: rgb(255 255 255 / .16); color: #fff; }
+.foot { margin-top: 64px; }
+
+@media (min-width: 960px) {
+  .hd .in { padding: 16px 28px 0 var(--pad); }
+  .big { gap: 0 28px; padding: 14px var(--pad) 28px; }
+  .big button { font-size: 60px; min-height: 76px; }
+  main { display: grid; grid-template-columns: 5fr 4fr 4fr; column-gap: 24px; row-gap: 72px; align-items: start; padding-right: var(--pad); }
+  .cover { grid-column: 1; grid-row: 1 / span 3; position: sticky; top: 0; height: clamp(620px, 100vh, 900px); }
+  .cover img { height: 100%; aspect-ratio: auto; }
+  .cover div { padding: 120px 40px 40px; }
+  .cover h1 { font-size: 56px; }
+  .story, .tear { margin: 0; padding-top: 0; }
+  .story h2, .story > p, .story > ul { padding-inline: 0; }
+  .tear { padding: 32px; min-height: 100%; display: flex; flex-direction: column; }
+  .tear .btn { margin-top: auto; }
+  .story:last-child { grid-column: 2 / -1; display: grid; grid-template-columns: 1fr 1fr; column-gap: 24px; }
+  .story:last-child > img { grid-row: 1 / span 3; }
+  .story:last-child h2 { padding-top: 0; }
+  .foot { margin-top: 96px; }
+}

@@ -1,0 +1,25 @@
+/* 시안 비교 화면 */
+body { background: #eceef0; }
+header, main, footer { max-width: 1320px; margin-inline: auto; padding-inline: 20px; }
+header { padding-top: 40px; }
+h1 { font-size: 30px; line-height: 1.25; letter-spacing: -.04em; }
+header p { margin-top: 8px; max-width: 56ch; color: #4d5257; }
+header button { min-height: 44px; color: #4d5257; text-decoration: underline; text-underline-offset: 4px; }
+main { display: grid; gap: 56px; padding-block: 28px 40px; }
+h2 { font-size: 22px; letter-spacing: -.03em; }
+h2 em { font-style: normal; font-size: 13px; letter-spacing: 0; font-weight: 600; margin-left: 6px; padding: 3px 9px; border-radius: 12px; background: var(--ink); color: #fff; vertical-align: 3px; }
+section > p { margin: 6px 0 14px; color: #4d5257; }
+.phone { display: none; }
+dl { margin-top: 18px; font-size: 14px; }
+dt { font-weight: 600; }
+dd { color: #4d5257; margin-bottom: 8px; }
+footer { padding-bottom: 48px; color: #5d6268; font-size: 13px; }
+
+@media (min-width: 1000px) {
+  header { padding-top: 56px; }
+  h1 { font-size: 40px; }
+  main { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px; padding-block: 36px 56px; }
+  section { display: grid; grid-template-rows: subgrid; grid-row: span 5; row-gap: 0; justify-items: start; }
+  .phone { display: block; width: 100%; max-width: 390px; margin-top: 20px; border-radius: 28px; overflow: hidden; background: #fff; border: 7px solid var(--ink); }
+  .phone iframe { display: block; width: 100%; height: 780px; border: 0; }
+}

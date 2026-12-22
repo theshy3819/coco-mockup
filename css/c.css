@@ -1,0 +1,65 @@
+/* 시안 C 혜택 먼저: 받을 돈을 맨 위에 보여 주고, 예산으로 고르게 한다 */
+body { padding-bottom: 128px; }
+.hd { position: sticky; top: 0; z-index: 10; background: #fff; }
+.hd .in { display: flex; align-items: center; gap: 14px; padding: 8px 6px 8px var(--pad); }
+.hd .logo { height: 17px; }
+.find { flex: 1; min-width: 0; min-height: 44px; display: flex; align-items: center; gap: 8px; padding: 0 12px; border-radius: 8px; background: var(--tile); color: var(--sub); font-size: 14px; white-space: nowrap; overflow: hidden; }
+
+.wallet { margin: 4px var(--pad) 0; padding: 22px 18px 10px; border-radius: 16px; background: var(--gain-soft); }
+.ring { display: flex; align-items: center; gap: 16px; padding-bottom: 14px; }
+.ring svg { width: 68px; transform: rotate(-90deg); }
+.ring circle { fill: none; stroke: #c9dfd4; stroke-width: 17; }
+.ring .v { stroke: var(--gain); stroke-dasharray: 100; stroke-dashoffset: 100; transition: stroke-dashoffset .8s var(--ease); }
+.ring span { display: block; font-size: 14px; color: #44524b; }
+.ring b { display: block; font-size: 34px; line-height: 1.15; font-weight: 800; letter-spacing: -.045em; }
+.wallet.on .ring b { color: var(--gain); }
+.wallet li { display: flex; align-items: center; justify-content: space-between; min-height: 64px; border-top: 1px solid #d3e4db; }
+.wallet li b { display: block; font-weight: 600; }
+.wallet li span { display: block; font-size: 13px; color: #44524b; }
+.wallet .btn { min-height: 44px; padding: 0 18px; }
+.wallet .btn.got { padding: 0; background: none; }
+.wallet em { font-style: normal; font-weight: 600; color: var(--gain); }
+
+.deal, .budget { padding: 40px var(--pad) 0; }
+h1, h2 { font-size: 21px; line-height: 1.3; font-weight: 700; letter-spacing: -.03em; }
+.hd2 { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 14px; }
+.hd2 span { font-weight: 600; font-size: 14px; }
+.rail { display: flex; gap: 10px; overflow-x: auto; scrollbar-width: none; margin: 0 calc(var(--pad) * -1); padding: 0 var(--pad); }
+.rail .card { flex: 0 0 38%; }
+.chips { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; margin: 12px calc(var(--pad) * -1) 0; padding: 0 var(--pad); }
+.chips button { min-height: 44px; padding: 0 15px; border-radius: 22px; background: var(--tile); white-space: nowrap; font-size: 14px; }
+.chips [aria-pressed="true"] { background: var(--ink); color: #fff; font-weight: 600; }
+.note { margin: 12px 0; font-size: 14px; color: var(--sub); }
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px 8px; padding-bottom: 48px; }
+.grid .nm { font-size: 13px; margin-top: 8px; padding-right: 0; }
+.grid .price b { font-size: 14px; }
+.grid .price i { margin-right: 3px; }
+.grid .price small { font-size: 11px; }
+.grid .hrt { display: none; }   /* 세 칸 목록에서는 하트가 상품을 가려서 뺀다 */
+
+.stick { position: fixed; inset: auto 0 calc(56px + env(safe-area-inset-bottom)); z-index: 19; display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 60px; padding: 8px var(--pad); background: #fff; border-top: 1px solid var(--line); font-size: 14px; }
+.stick .btn { min-height: 44px; padding: 0 16px; }
+.stick.done { min-height: 44px; justify-content: center; color: var(--gain); background: var(--gain-soft); border: 0; }
+.stick.done .btn { display: none; }
+
+@media (min-width: 960px) {
+  body { padding-bottom: 0; }
+  .hd .in, main, .foot { max-width: 1320px; margin-inline: auto; }
+  .hd .in { padding: 16px 28px 16px var(--pad); gap: 32px; }
+  .hd .logo { height: 20px; }
+  .find { max-width: 520px; margin-right: auto; }
+  main { display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: 48px; align-items: start; padding: 8px var(--pad) 0; }
+  .wallet { position: sticky; top: 92px; margin: 0; padding: 26px 24px 12px; }
+  .deal { padding: 0; }
+  .budget { padding: 64px 0 0; }
+  h1, h2 { font-size: 25px; }
+  .rail { margin: 0; padding: 0; gap: 14px; }
+  .rail .card { flex-basis: calc((100% - 42px) / 4); }
+  .chips { margin-inline: 0; padding: 0; }
+  .grid { grid-template-columns: repeat(4, 1fr); gap: 34px 14px; padding-bottom: 96px; }
+  .grid .nm { font-size: 14px; padding-right: 36px; }
+  .grid .hrt { display: grid; }
+  .grid .price b { font-size: 16px; }
+  .grid .price small { font-size: 12px; }
+  .stick { display: none; }
+}
