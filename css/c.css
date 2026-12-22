@@ -9,7 +9,7 @@ body { padding-bottom: 128px; }
 .ring { display: flex; align-items: center; gap: 16px; padding-bottom: 14px; }
 .ring svg { width: 68px; transform: rotate(-90deg); }
 .ring circle { fill: none; stroke: #c9dfd4; stroke-width: 17; }
-.ring .v { stroke: var(--gain); stroke-dasharray: 100; stroke-dashoffset: 100; transition: stroke-dashoffset .8s var(--ease); }
+.ring .v { stroke: var(--gain); stroke-dasharray: 100 200; stroke-dashoffset: 100; transition: stroke-dashoffset .8s var(--ease); }
 .ring span { display: block; font-size: 14px; color: #44524b; }
 .ring b { display: block; font-size: 34px; line-height: 1.15; font-weight: 800; letter-spacing: -.045em; }
 .wallet.on .ring b { color: var(--gain); }

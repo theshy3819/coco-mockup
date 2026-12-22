@@ -29,6 +29,7 @@ svg { display: block; flex: none; }
 .mock a[aria-current] { color: #fff; font-weight: 700; }
 .mock button { margin-left: auto; }
 .framed .mock { display: none; }
+.framed { scrollbar-width: none; }
 
 .logo { height: 20px; width: auto; }
 .ib { min-width: 44px; min-height: 44px; display: grid; place-items: center; }
