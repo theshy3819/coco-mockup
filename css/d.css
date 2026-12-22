@@ -78,9 +78,9 @@ h2 { font-size: 24px; line-height: 1.35; font-weight: 600; letter-spacing: -.04e
 .rail .price i { font-size: 17px; }
 
 /* Celeb style: 셀럽이 입은 제품만 한 줄로 */
-#celeb .top { margin-bottom: 16px; }
-#celeb .top p { color: var(--sub); }
-#celeb .top small { margin-left: 8px; font-size: 12px; }
+#celeb .top, #review .top { margin-bottom: 16px; }
+.top p { color: var(--sub); }
+.top p small { margin-left: 8px; font-size: 12px; }
 #celeb .arr button { background: var(--gain-soft); }
 
 /* 브랜드: 동그라미 안에 영문, 아래에 한글. 다섯 개씩 두 줄 */
@@ -100,6 +100,17 @@ h2 { font-size: 24px; line-height: 1.35; font-weight: 600; letter-spacing: -.04e
 .small .price i { display: none; }
 .small .price small { font-size: 12px; }
 .small .hrt { display: none; }
+
+/* 리뷰: 사진, 별점, 내용, 제품명, 이름과 날짜. 글 길이가 달라도 제품명 줄은 나란히 맞춘다 */
+.revs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 12px; }
+.revs button { display: flex; flex-direction: column; width: 100%; height: 100%; }
+.revs img { aspect-ratio: 1; object-fit: cover; border-radius: 16px; background: var(--tile); }
+.stars { display: flex; gap: 1px; margin: 12px 0 5px; }
+.stars svg { width: 15px; height: 15px; fill: var(--gain); }
+.stars .off { fill: #e6dadd; }
+.say { line-height: 1.55; }
+.revs b { margin-top: auto; padding-top: 10px; font-size: 13px; font-weight: 600; }
+.by { display: flex; gap: 8px; color: var(--sub); font-size: 12px; }
 
 .foot { margin-top: 64px; padding-inline: var(--pad); }
 .tabbar { display: flex; max-width: var(--col); margin: 0 auto; }
@@ -131,11 +142,12 @@ h2 { font-size: 24px; line-height: 1.35; font-weight: 600; letter-spacing: -.04e
   .deal { margin-top: 84px; padding-block: 52px 56px; }
   .deal .top > span { font-size: 16px; }
   .rail .card { flex-basis: 30%; }
-  #celeb .top { margin-bottom: 20px; }
+  #celeb .top, #review .top { margin-bottom: 20px; }
   #celeb .rail .card { flex-basis: calc((100% - 36px) / 4); }
   .brands { gap: 24px 12px; margin: 24px 0 38px; }
   .brands button { gap: 10px; }
   .brands span { font-size: 16px; }
+  .revs { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px 14px; }
   .boxes.four { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px 14px; }
   .small { gap: 28px 14px; }
   .small .price i { display: inline; }

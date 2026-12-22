@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" media="print" onload="this.media='all'" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="css/base.css?v=3">
-<link rel="stylesheet" href="css/d.css?v=9">
+<link rel="stylesheet" href="css/d.css?v=10">
 </head>
 <body>
 <nav class="mock" aria-label="시안 전환"><a href="index.html">비교</a><a href="a.html">A 비움</a><a href="b.html">B 매거진</a><a href="c.html">C 쇼윈도</a><a href="d.html" aria-current=page>D 드레스룸</a><button data-reset>초기화</button></nav>
@@ -18,7 +18,7 @@
 <header class="hd">
   <div class="promo"><a href="d.html" data-logo aria-label="COCO 홈"></a><span id="promo"></span><button data-claim="all">받기</button></div>
   <div class="srch"><button class="find" data-icon="search" data-soon><span>찾는 상품이 있나요?</span></button></div>
-  <div class="bar"><nav class="tabs" aria-label="홈 구간"><a href="#top"><span data-t="홈">홈</span></a><a href="#best"><span data-t="Best select">Best select</span></a><a href="#deal"><span data-t="연말 특가">연말 특가</span></a><a href="#celeb"><span data-t="Celeb style">Celeb style</span></a><a href="#brand"><span data-t="브랜드">브랜드</span></a><a href="#price"><span data-t="가격대별">가격대별</span></a></nav>
+  <div class="bar"><nav class="tabs" aria-label="홈 구간"><a href="#top"><span data-t="홈">홈</span></a><a href="#best"><span data-t="Best select">Best select</span></a><a href="#deal"><span data-t="연말 특가">연말 특가</span></a><a href="#celeb"><span data-t="Celeb style">Celeb style</span></a><a href="#brand"><span data-t="브랜드">브랜드</span></a><a href="#price"><span data-t="가격대별">가격대별</span></a><a href="#review"><span data-t="리뷰">리뷰</span></a></nav>
     <button class="ib" data-icon="bag" data-soon aria-label="장바구니"></button></div>
 </header>
 <main>
@@ -54,11 +54,16 @@
     <div class="top"><h2>가격대별 상품</h2><div class="tt" id="bands" role="group" aria-label="가격대 고르기"></div></div>
     <ul class="small" id="bandGrid"></ul><button class="more" id="bandMore"></button>
   </section>
+
+  <section class="sec" id="review">
+    <div class="top"><div><h2>리뷰 모아보기</h2><p>누르면 그 상품을 볼 수 있어요<small>샘플</small></p></div></div>
+    <ul class="revs" id="revs"></ul><button class="more" id="revMore"></button>
+  </section>
 </main>
 <footer class="foot"><span data-logo></span>
   <p>전 상품 무료배송, 결제 후 2~3영업일 안에 출고</p>
   <p>받은 날부터 7일 안에 교환과 반품 신청</p>
-  <p>디자인 목업입니다. 상품, 가격, 사진, 브랜드, 혜택, 인기 검색어는 모두 샘플입니다.</p>
+  <p>디자인 목업입니다. 상품, 가격, 사진, 브랜드, 혜택, 인기 검색어, 리뷰는 모두 샘플입니다.</p>
 </footer>
 <nav class="tabbar" aria-label="하단 메뉴">
   <button data-icon="home" aria-current="page"><span>홈</span></button><button data-icon="menu" data-soon><span>카테고리</span></button>
@@ -160,6 +165,26 @@
   group("#brands", "#brandGrid", "#brandMore", Object.keys(BRANDS), n => BRANDS[n][1].split(" ").map(byId), box, 4, n => `<b>${n}</b><span>${BRANDS[n][0]}</span>`);
   const BANDS = { "10만원 아래": [0, 1e5], "10만원대": [1e5, 2e5], "20만원대": [2e5, 3e5], "30만원 이상": [3e5, Infinity] };
   group("#bands", "#bandGrid", "#bandMore", Object.keys(BANDS), n => P.filter(p => p.price >= BANDS[n][0] && p.price < BANDS[n][1]).sort((a, b) => a.price - b.price), card, 6);
+
+  /* ---------- 리뷰 모아보기: 화면 구성을 보여 주는 샘플 글이다. 실제 구매자가 쓴 리뷰로 바꿔 넣는다 ---------- */
+  // [상품 번호, 별점, 내용, 이름, 날짜]. 사진은 assets/review-상품번호.webp
+  const REVIEWS = [
+    ["w1", 5, "어깨선이 자연스럽게 떨어져서 니트 위에 입어도 부해 보이지 않아요.", "이**", "2026.12.18"],
+    ["s1", 5, "길들일 필요 없이 첫날부터 편했어요. 평소 사이즈가 딱 맞아요.", "김**", "2026.12.16"],
+    ["b6", 4, "색이 사진보다 조금 더 깊어요. 장지갑까지 들어가서 출근할 때도 들어요.", "박**", "2026.12.15"],
+    ["a2", 5, "얇아서 시계랑 같이 차기 좋아요. 선물 포장도 깔끔했어요.", "정**", "2026.12.12"],
+    ["w3", 5, "도톰한데 까슬거리지 않아요. 목이 답답하지 않은 것도 마음에 들어요.", "최**", "2026.12.10"],
+    ["s2", 4, "발등이 높은 편이라 반 치수 크게 샀더니 잘 맞아요.", "한**", "2026.12.07"],
+    ["b2", 5, "노트북이 들어가는 크기라 매일 들어요. 끈 길이도 어깨에 메기 적당해요.", "윤**", "2026.12.03"],
+    ["a6", 5, "가볍고 따뜻해요. 두 번 둘러도 목이 두꺼워 보이지 않아요.", "서**", "2026.11.29"],
+  ];
+  const STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.600 2.900 6 6.600.9-4.800 4.600 1.200 6.500L12 17.500l-5.900 3.100 1.200-6.500L2.500 9.500l6.600-.9z"/></svg>';
+  const review = ([id, n, text, who, day]) => `<li><button data-open="${id}"><img src="assets/review-${id}.webp" alt="" width="600" height="600" loading="lazy">
+    <span class="stars" role="img" aria-label="별점 5점 만점에 ${n}점">${STAR.repeat(n)}${STAR.replace("<svg", '<svg class="off"').repeat(5 - n)}</span><span class="say">${text}</span><b>${byId(id).name}</b><span class="by">${who}<time class="num" datetime="${day.replaceAll(".", "-")}">${day}</time></span></button></li>`;
+  const revs = n => { $("#revs").innerHTML = REVIEWS.slice(0, n).map(review).join(""); $("#revMore").hidden = n >= REVIEWS.length; };
+  $("#revMore").textContent = `리뷰 ${REVIEWS.length}개 모두 보기`;
+  $("#revMore").addEventListener("click", () => { const n = $$("#revs button").length; revs(REVIEWS.length); $$("#revs button")[n].focus({ preventScroll: true }); });
+  revs(innerWidth < 600 ? 4 : REVIEWS.length);
 
   /* ---------- PC 좌우 칸: 가장 많이 내린 상품, 최근 본 상품 ---------- */
   const top1 = P.filter(p => p.orig).sort((a, b) => a.price / a.orig - b.price / b.orig)[0], last = top1.price - coupon(top1), cut = Math.round((1 - last / top1.orig) * 100);
