@@ -9,12 +9,14 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <!-- 제목용 명조. text= 에 적힌 글자만 받아 가볍다. 제목 문구를 바꾸면 여기에도 글자를 더한다. 글꼴을 기다리느라 화면이 늦지 않게 나중에 입힌다 -->
-<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap&text=%EA%B2%A8%EC%9A%B8%20%EC%BD%94%ED%8A%B8%EC%97%90%EB%8A%94%ED%81%AC%EB%A6%BC%EC%83%89%EA%B0%80%EB%B0%A9Bestlc%EC%97%B0%EB%A7%90%ED%8A%B9%ED%95%9C%EB%B2%8C%EB%94%9410%EB%A7%8C%EC%9B%90%EC%95%84%EB%9E%98%EC%84%A0%EB%AC%BC">
-<link rel="stylesheet" href="css/base.css?v=2">
-<link rel="stylesheet" href="css/d.css?v=3">
+<link rel="stylesheet" media="print" onload="this.media='all'" onerror="this.onerror=null;this.href+='&retry=1'" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap&text=%EA%B2%A8%EC%9A%B8%20%EC%BD%94%ED%8A%B8%EC%97%90%EB%8A%94%ED%81%AC%EB%A6%BC%EC%83%89%EA%B0%80%EB%B0%A9Bestlc%EC%97%B0%EB%A7%90%ED%8A%B9%ED%95%9C%EB%B2%8C%EB%94%9410%EB%A7%8C%EC%9B%90%EC%95%84%EB%9E%98%EC%84%A0%EB%AC%BC%EC%9E%85%ED%95%98%EB%A9%B4%EC%B2%AB%EA%B5%AC%EB%A7%A4%EC%B5%9C%EB%8C%804%2C%ED%95%A0%EC%9D%B8%ED%98%9C%ED%83%9D%EC%9D%B4%EB%AA%A8%EB%91%90%EC%A4%80%EB%B9%84%EB%90%90%EC%96%B4%EC%9A%94">
+<link rel="stylesheet" media="print" onload="this.media='all'" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="css/base.css?v=3">
+<link rel="stylesheet" href="css/d.css?v=6">
 </head>
 <body>
 <nav class="mock" aria-label="시안 전환"><a href="index.html">비교</a><a href="a.html">A 비움</a><a href="b.html">B 매거진</a><a href="c.html">C 쇼윈도</a><a href="d.html" aria-current=page>D 드레스룸</a><button data-reset>초기화</button></nav>
+<div class="shell">
 <div class="col">
 <header class="hd">
   <div class="promo"><a href="d.html" data-logo aria-label="COCO 홈"></a><span id="promo"></span><button data-claim="points">받기</button></div>
@@ -35,6 +37,7 @@
 
   <section class="sec" id="best">
     <div class="top"><h2>Best select</h2><div class="tt" id="cats" role="tablist" aria-label="상품 카테고리"></div></div>
+    <p class="found" id="found" role="status" hidden></p>
     <div id="panel" role="tabpanel"><ul class="boxes" id="grid"></ul><button class="more" id="more"></button></div>
   </section>
 
@@ -46,7 +49,7 @@
 
   <section class="sec" id="look">
     <div class="top"><h2>한 벌 코디</h2><div class="tt" id="looks" role="group" aria-label="코디 고르기"></div></div>
-    <div class="look"><img id="lkImg" alt="" width="1200" height="1200" loading="lazy">
+    <div class="look"><img id="lkImg" src="assets/edit-01.webp" alt="" width="1200" height="1200" loading="lazy">
       <div><ul id="lkRows"></ul><p class="sum"><span>세 가지 함께</span><span id="lkSum"></span></p><button class="btn" data-soon>한 번에 담기</button></div></div>
   </section>
 
@@ -59,12 +62,26 @@
 <footer class="foot"><span data-logo></span>
   <p>전 상품 무료배송, 결제 후 2~3영업일 안에 출고</p>
   <p>받은 날부터 7일 안에 교환과 반품 신청</p>
-  <p>디자인 목업입니다. 상품, 가격, 사진, 혜택은 모두 샘플입니다.</p>
+  <p>디자인 목업입니다. 상품, 가격, 사진, 혜택, 인기 검색어는 모두 샘플입니다.</p>
 </footer>
 <nav class="tabbar" aria-label="하단 메뉴">
   <button data-icon="home" aria-current="page"><span>홈</span></button><button data-icon="menu" data-soon><span>카테고리</span></button>
   <button data-icon="heart" data-soon><span>찜</span></button><button data-icon="user" data-soon><span>마이</span></button>
 </nav>
+</div>
+<aside class="side l" aria-label="가입 혜택">
+  <section class="box join">
+    <h2 data-when="before">가입하면 첫 구매에<br>최대 40,000원 할인</h2><h2 data-when="got">혜택이 모두<br>준비됐어요</h2>
+    <dl><div><dt>첫 구매 쿠폰</dt><dd>10%</dd></div><div><dt>가입 적립금<small>10만원부터 사용</small></dt><dd class="num">10,000원</dd></div><div><dt>배송비</dt><dd>무료</dd></div></dl>
+    <button class="btn" data-claim="all" data-got="쿠폰가 적용 중">회원가입하고 받기</button>
+    <button class="txt" data-soon data-when="before">이미 회원이에요</button>
+  </section>
+  <section class="box seen" id="seen" hidden><h3>최근 본 상품</h3><ul></ul></section>
+</aside>
+<aside class="side r" aria-label="인기 검색어와 특가">
+  <section class="box"><h3>인기 검색어<small>샘플</small></h3><ol class="hot" id="hot"></ol></section>
+  <section class="box now" id="nowDeal"></section>
+</aside>
 </div>
 <script src="js/data.js?v=3"></script>
 <script src="js/app.js"></script>
@@ -81,8 +98,17 @@
   const CATS = ["전체", ...new Set(P.map(p => p.cat))], of = c => P.filter(p => c === "전체" || p.cat === c).sort((a, b) => rank(a) - rank(b));
   const cats = $("#cats"), grid = $("#grid"), more = $("#more");
   let on = "";
+  // 인기 검색어를 누르면 이름에 그 말이 든 상품을 Best select 자리에 보여 준다. 순서는 샘플이다
+  const HOT = "숄더백 코트 니트 이어링 베이지 토트백 골드 스니커즈".split(" ");
+  $("#hot").innerHTML = HOT.map((q, i) => `<li><button data-q="${q}"><b class="num">${i + 1}</b>${q}</button></li>`).join("");
+  const mark = q => { $$("#hot button").forEach(b => b.setAttribute("aria-pressed", b.dataset.q === q)); $("#found").hidden = !q; };
+  $("#hot").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return;
+    const q = b.dataset.q, l = P.filter(p => p.name.includes(q)); on = "";
+    grid.innerHTML = l.map(box).join(""); $$("button", cats).forEach((t, i) => { t.setAttribute("aria-selected", false); t.tabIndex = i ? -1 : 0; });
+    mark(q); $("#found").innerHTML = `<b>${q}</b> 상품 ${l.length}개`; more.hidden = false; more.textContent = "전체 상품 보기";
+    $("#best").scrollIntoView(); });
   tabs(cats, CATS, 'role="tab" aria-controls="panel"');
-  const show = (c, all) => { const l = of(c); on = c;
+  const show = (c, all) => { const l = of(c); on = c; mark("");
     grid.innerHTML = l.slice(0, all ? l.length : FIRST).map(box).join("");
     more.hidden = all || l.length <= FIRST; more.textContent = `${c} 상품 ${l.length}개 모두 보기`;
     $$("button", cats).forEach(t => { const s = t.dataset.v === c; t.setAttribute("aria-selected", s); t.tabIndex = s ? 0 : -1; });
@@ -90,7 +116,7 @@
   cats.addEventListener("click", e => { const t = e.target.closest("button"); if (t) show(t.dataset.v); });
   cats.addEventListener("keydown", e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!d) return;
     const t = $$("button", cats), n = t[(CATS.indexOf(on) + d + t.length) % t.length]; n.focus(); n.click(); });
-  more.addEventListener("click", () => { show(on, true); $$("#grid .open")[FIRST].focus({ preventScroll: true }); });
+  more.addEventListener("click", () => { if (!on) return show("전체"); show(on, true); $$("#grid .open")[FIRST].focus({ preventScroll: true }); });
   show("전체");
   new IntersectionObserver((e, io) => { if (!e[0].isIntersecting) return; io.disconnect();
     CATS.flatMap(c => of(c).slice(0, FIRST)).forEach(p => { new Image().src = p.img; }); }, { rootMargin: "200px" }).observe(grid);
@@ -116,6 +142,13 @@
 
   /* ---------- 10만원 아래 선물 ---------- */
   $("#small").innerHTML = P.filter(p => p.price < 100000 && p.cat !== "의류").sort((a, b) => a.price - b.price).slice(0, 6).map(card).join("");
+
+  /* ---------- PC 좌우 칸: 가장 많이 내린 상품, 최근 본 상품 ---------- */
+  const top1 = P.filter(p => p.orig).sort((a, b) => a.price / a.orig - b.price / b.orig)[0], last = top1.price - coupon(top1), cut = Math.round((1 - last / top1.orig) * 100);
+  $("#nowDeal").innerHTML = `<h3>연말 특가<small class="num" data-timer></small></h3><button data-open="${top1.id}"><img src="${top1.img}" alt="" width="900" height="900" loading="lazy"><span class="nm">${top1.name}</span><b>쿠폰까지 더하면 ${cut}% 할인</b><s class="num">${won(top1.orig)}</s><strong class="num">${won(last)}</strong></button>`;
+  let seen = [];
+  document.addEventListener("click", e => { const b = e.target.closest("[data-open]"); if (!b) return; const id = b.dataset.open;
+    seen = [id, ...seen.filter(x => x !== id)].slice(0, 3); $("#seen").hidden = false; $("#seen ul").innerHTML = seen.map(x => row(byId(x))).join(""); });
 
   /* ---------- 혜택 문구와 현재 위치 ---------- */
   const bag = byId("b3"); $("#was").textContent = won(bag.price); $("#now").textContent = $("#got").textContent = won(bag.price - coupon(bag));
