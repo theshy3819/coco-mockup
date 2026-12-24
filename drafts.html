@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>COCO 홈 화면 시안 4종</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" media="print" onload="this.media='all'" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="css/base.css?v=3">
+<link rel="stylesheet" href="css/index.css?v=2">
+</head>
+<body>
+<header>
+  <h1>COCO 홈 화면 시안 4종</h1>
+  <p>네 화면 모두 직접 눌러 볼 수 있어요. 한 곳에서 쿠폰을 받으면 네 시안의 가격이 함께 쿠폰가로 바뀝니다.</p>
+  <button data-reset>혜택 받기 전으로 되돌리기</button>
+</header>
+<main>
+  <section>
+    <h2>A 비움</h2>
+    <p>한 화면에 한 가지만 보여 줍니다. 상품과 가격이 가장 먼저 읽혀요.</p>
+    <a class="btn" href="a.html">A 크게 보기</a>
+    <div class="phone"><iframe src="a.html" title="시안 A 미리보기" loading="lazy"></iframe></div>
+    <dl><dt>느낌</dt><dd>조용하고 정돈된 매장에 들어온 느낌. 여백을 넓게 두고 글자를 사진 밖으로 빼서 상품에만 눈이 갑니다.</dd><dt>화면 흐름</dt><dd>큰 사진 한 장, 첫 구매 쿠폰, 추천 상품, 코디 한 벌, 연말 특가 순서로 천천히 내려갑니다.</dd></dl>
+  </section>
+  <section>
+    <h2>B 매거진</h2>
+    <p>사진 한 장에 상품 세 개를 묶어 보여 줍니다. 화보가 꾸준히 나올 때 어울려요.</p>
+    <a class="btn" href="b.html">B 크게 보기</a>
+    <div class="phone"><iframe src="b.html" title="시안 B 미리보기" loading="lazy"></iframe></div>
+    <dl><dt>느낌</dt><dd>잘 만든 패션 잡지를 넘기는 느낌. 큰 글자와 큰 사진으로 분위기를 먼저 전합니다.</dd><dt>화면 흐름</dt><dd>사진 한 장에 이야기 하나와 상품 세 개를 묶었고, 쿠폰은 잡지 사이에 끼운 쿠폰 페이지처럼 넣었습니다.</dd></dl>
+  </section>
+  <section>
+    <h2>C 쇼윈도</h2>
+    <p>큰 사진 한 장으로 시작합니다. 상품은 카테고리를 눌러 그 자리에서 바꿔 봐요.</p>
+    <a class="btn" href="c.html">C 크게 보기</a>
+    <div class="phone"><iframe src="c.html" title="시안 C 미리보기" loading="lazy"></iframe></div>
+    <dl><dt>느낌</dt><dd>환한 쇼윈도 앞에 멈춰 선 느낌. 휴대폰 화면 대부분을 사진 한 장이 채우고, 상품은 모서리가 둥근 큰 사진으로 넉넉하게 놓입니다.</dd><dt>화면 흐름</dt><dd>큰 사진, 첫 구매 쿠폰, 카테고리별 상품, 연말 특가, 매거진 순서입니다. 보고 있는 카테고리만 진한 글씨로 보입니다.</dd></dl>
+  </section>
+  <section>
+    <h2>D 드레스룸 <em>확정</em></h2>
+    <p>흰색으로 정리한 확정 시안입니다. PC에서는 양옆에 가입 혜택과 인기 검색어가 따라옵니다.</p>
+    <a class="btn" href="index.html">D 크게 보기</a>
+    <div class="phone"><iframe src="index.html" title="시안 D 미리보기" loading="lazy"></iframe></div>
+    <dl><dt>느낌</dt><dd>햇살이 드는 드레스룸에서 차분히 고르는 느낌. 옅은 회색 위에 흰색을 올려 혜택과 버튼을 드러냅니다.</dd><dt>화면 흐름</dt><dd>큰 사진 한 장, Best select, 리뷰, 스타일 태그, 연말 특가, 브랜드별, 셀러브리티, 가격대별 상품 순서입니다. 메뉴를 누르면 각각의 진열 페이지로 이동합니다.</dd></dl>
+  </section>
+</main>
+<footer>디자인 목업입니다. 상품, 가격, 사진(AI 생성), 혜택은 모두 샘플이고 실제로 주문되지 않습니다.</footer>
+<script src="js/data.js?v=4"></script>
+<script src="js/app.js?v=3"></script>
+<script>
+  const fit = new ResizeObserver(es => es.forEach(({ target: t, contentRect: { width: w } }) => {
+    if (!w) return;
+    t.firstElementChild.style.transform = `scale(${w / 390})`; t.style.height = `${800 * w / 390 + 14}px`;
+  }));
+  document.querySelectorAll(".phone").forEach(p => fit.observe(p));
+</script>
+</body>
+</html>

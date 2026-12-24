@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="css/a.css">
 </head>
 <body>
-<nav class="mock" aria-label="시안 전환"><a href="index.html">비교</a><a href="a.html" aria-current=page>A 비움</a><a href="b.html">B 매거진</a><a href="c.html">C 쇼윈도</a><a href="d.html">D 드레스룸</a><button data-reset>초기화</button></nav>
+<nav class="mock" aria-label="시안 전환"><a href="drafts.html">비교</a><a href="a.html" aria-current=page>A 비움</a><a href="b.html">B 매거진</a><a href="c.html">C 쇼윈도</a><a href="index.html">D 확정</a><button data-reset>초기화</button></nav>
 <header class="hd"><div class="in">
   <a href="a.html" data-logo aria-label="COCO 홈"></a>
   <nav class="tabs" aria-label="분류"><button aria-pressed="true" data-cat="">추천</button><button aria-pressed="false" data-cat="가방">가방</button><button aria-pressed="false" data-cat="신발">신발</button><button aria-pressed="false" data-cat="의류">의류</button><button aria-pressed="false" data-cat="주얼리">주얼리</button><button aria-pressed="false" data-cat="소품">소품</button></nav>
@@ -54,8 +54,8 @@
   <button data-icon="home" aria-current="page"><span>홈</span></button><button data-icon="menu" data-soon><span>카테고리</span></button>
   <button data-icon="heart" data-soon><span>찜</span></button><button data-icon="user" data-soon><span>마이</span></button>
 </nav>
-<script src="js/data.js?v=3"></script>
-<script src="js/app.js?v=2"></script>
+<script src="js/data.js?v=4"></script>
+<script src="js/app.js?v=3"></script>
 <script>
 (() => {
   const { P, $, $$, card, won } = COCO, grid = $("#grid"), h = $("#pickH"), base = grid.dataset.cards.split(" ").map(COCO.byId);

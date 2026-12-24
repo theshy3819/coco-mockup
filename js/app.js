@@ -99,7 +99,7 @@
     if (b = t("[data-claim]")) { if (b.getAttribute("aria-disabled") !== "true") claim(b.dataset.claim); return; }
     if (t("[data-buy]")) return toast("목업이라 결제는 연결돼 있지 않아요");
     if (t("[data-reset]")) { save({}); return toast("혜택을 받기 전 상태로 되돌렸어요"); }
-    if (t("[data-soon]")) { e.preventDefault(); toast("목업에는 홈 화면만 있어요"); }
+    if (t("[data-soon]")) { e.preventDefault(); toast("목업이라 아직 연결돼 있지 않아요"); }
   });
   addEventListener("storage", e => { if (e.key === KEY || e.key === null) { S = read(); paint(true); } });   // 비교 화면의 세 시안이 함께 바뀐다
 
@@ -109,7 +109,7 @@
     $$("[data-timer]").forEach(el => { if (s <= 0) return el.remove();
       const d = Math.floor(s / 86400); el.textContent = `${d ? d + "일 " : ""}${two(Math.floor(s % 86400 / 3600))}:${two(Math.floor(s % 3600 / 60))}:${two(s % 60)} 남음`; }); };
 
-  window.COCO = { P, R, $, $$, won, byId, coupon, card, row, get S() { return S; } };
+  window.COCO = { P, R, $, $$, won, byId, coupon, price, claim, card, row, get S() { return S; } };
   if (self !== top) document.documentElement.classList.add("framed");
   fill(); paint(); tick(); setInterval(tick, 1000);
 })();
