@@ -2,7 +2,7 @@
 // 쓰는 법: node tools/pages.mjs
 import { readFileSync, writeFileSync } from "node:fs";
 
-const ROOT = new URL("../", import.meta.url), V = 1;
+const ROOT = new URL("../", import.meta.url), V = 2;
 const MALL = "2ndcoco";
 const LOGO = readFileSync(new URL("tools/logo-path.txt", ROOT), "utf8").trim();   // 본명조 400 (SIL OFL) 윤곽선
 const NAV = [["index", "홈"], ["best", "Best select"], ["deal", "연말 특가"], ["celeb", "Celeb style"], ["brand", "브랜드"], ["price", "가격대별"], ["review", "리뷰"]];
@@ -11,7 +11,7 @@ const title = (h, sub, more) => `<div class="top"><div><h2>${h}</h2>${sub ? `<p>
 const moreTo = (href, what) => `<a class="all" href="${href}" aria-label="${what} 더보기">더보기</a>`;
 const SAMPLE = "<small>샘플</small>";
 
-const count = `<a class="count" id="count" href="review.html"><span class="a">${MALL} 고객님들의</span><span class="b">실시간 리뷰</span><span class="n"></span>${SAMPLE}</a>`;
+const count = tag => `<${tag} class="rvh" id="count"><span>실시간 리뷰</span> <span class="n"></span></${tag}>`;
 
 const home = `
   <section class="hero"><button data-open="b3">
@@ -23,11 +23,10 @@ const home = `
     <ul class="boxes four" id="best" data-n="4"></ul>
   </section>
 
-  ${count}
-
-  <section class="sec near">
-    ${title("리뷰 모아보기", `누르면 그 상품을 볼 수 있어요${SAMPLE}`, ARR)}
-    <ul class="rail four" id="revs"></ul>
+  <section class="rv">
+    ${count("h2")}
+    <div class="flow"><ul class="track" id="revs"></ul></div>
+    <a class="more" href="review.html">리뷰 모두 보기</a>${SAMPLE}
   </section>
 
   <section class="sec">
@@ -80,8 +79,7 @@ const PAGES = {
   ${head("가격대별 상품", "", tt("bands", "가격대 고르기"))}
   <ul class="small" id="price"></ul>`],
   review: ["리뷰", `
-  <h1 class="sr">리뷰</h1>
-  ${count.replace('<a class="count"', '<div class="count"').replace(' href="review.html"', "").replace("</a>", "</div>")}
+  <div class="rv-top">${count("h1")}${SAMPLE}</div>
   <ul class="wall revs" id="revs"></ul>`],
   style: ["스타일 태그", `
   ${head("스타일 태그", "사진 속 상품을 한 번에 볼 수 있어요")}

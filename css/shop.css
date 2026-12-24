@@ -1,8 +1,9 @@
 /* 확정 시안: 가운데 한 칸(최대 880px)과 좌우 칸. 포인트 색은 흰색이다.
-   옅은 회색 띠 위에 흰 단추와 흰 칸을 올려 눈에 띄게 하고, 글자는 먹색 하나로만 진하고 옅게 나눈다 */
+   옅은 회색 띠 위에 흰 단추와 흰 칸을 올려 눈에 띄게 하고, 글자는 먹색 하나로만 진하고 옅게 나눈다.
+   장밋빛(--point)은 리뷰 건수와 별점에만 쓴다 */
 :root {
   --ink: #1f1f21; --sub: #6d6d72; --line: #e9e9ea; --tile: #f0f0f0;
-  --gain: #1f1f21; --gain-soft: #f5f5f5; --band: #f3f3f4; --edge: #d5d5d8;
+  --gain: #1f1f21; --gain-soft: #f5f5f5; --band: #f3f3f4; --edge: #d5d5d8; --point: #9c3b55;
   --col: 768px; --pad: 18px; --promo: 48px; --find: 56px; --bar: 50px; --stuck: 154px;
 }
 body { background: var(--band); }
@@ -49,7 +50,6 @@ main { min-height: 60vh; }
 .hero b { display: block; margin-bottom: 10px; font-size: clamp(31px, 8.8vw, 37px); line-height: 1.32; font-weight: 500; letter-spacing: -.05em; }
 
 .sec { padding: 60px var(--pad) 0; }
-.sec.near { padding-top: 40px; }
 h1, h2 { font-size: 24px; line-height: 1.35; font-weight: 600; letter-spacing: -.04em; white-space: nowrap; }
 .sheet h2, .look h2 { white-space: normal; }
 .top { margin-bottom: 12px; }
@@ -87,17 +87,31 @@ main > .brands { margin-inline: var(--pad); }
 .more svg { width: 16px; height: 16px; margin-right: -4px; }
 @media (hover: hover) { .more:hover { border-color: var(--ink); } }
 
-/* 리뷰 건수: 옅은 회색 띠 위 흰 칸에 숫자를 크게. 이 화면에서 가장 큰 글자다 */
-.count { position: relative; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; margin-top: 60px; padding: 40px var(--pad) 42px; background: var(--band); font-size: 23px; font-weight: 600; letter-spacing: -.04em; line-height: 1.4; text-align: center; }
-.count .a, .count .b { flex-basis: 100%; }
-.count .n { display: flex; align-items: center; gap: 10px; margin-top: 16px; }
-.count .n > [aria-hidden] { display: flex; align-items: flex-end; gap: 5px; font-size: clamp(42px, 13vw, 52px); font-weight: 800; letter-spacing: -.02em; line-height: 1.36; font-variant-numeric: tabular-nums; }
-.dg { width: .96em; height: 1.36em; overflow: hidden; border-radius: 12px; background: #fff; }
+/* 실시간 리뷰: 숫자를 담은 흰 판이 흐르는 리뷰 사진 위로 내려와 있다.
+   이 화면에서 색을 쓰는 곳은 건수 칸과 별점뿐이다. 같은 색이라 숫자와 리뷰가 이어져 보인다 */
+.rv { --w: 210px; --g: 4px; position: relative; margin-top: 60px; }
+.rvh { display: flex; align-items: center; justify-content: center; gap: .45em; font-size: clamp(16px, 4.7vw, 18px); }
+.rv .rvh { position: absolute; z-index: 2; left: 50%; top: 0; translate: -50% 0; padding: 0 20px 14px; border-radius: 0 0 24px 24px; background: #fff; }
+.rv .rvh::before, .rv .rvh::after { content: ""; position: absolute; top: 0; left: -23.5px; width: 24px; height: 24px; background: radial-gradient(circle at 0 100%, #0000 23.5px, #fff 24px); }
+.rv .rvh::after { left: auto; right: -23.5px; scale: -1 1; }
+.rvh .n { display: flex; align-items: center; gap: .4em; }
+.dgs { display: flex; align-items: flex-end; gap: 3px; color: var(--point); font-size: clamp(28px, 8.2vw, 32px); font-weight: 800; letter-spacing: -.02em; line-height: 1.36; text-align: center; font-variant-numeric: tabular-nums; }
+.dg { width: .9em; height: 1.36em; overflow: hidden; border-radius: 9px; background: var(--point); color: #fff; }
 .dg > span { display: block; transition: transform 1.2s var(--ease) var(--d); }
-.count.on .dg > span { transform: translateY(calc(var(--n) * -1.36em)); }
+.on .dg > span { transform: translateY(calc(var(--n) * -1.36em)); }
 .cm { margin: 0 1px 0 2px; }
-[data-page="review"] .count { margin-top: 0; }
-.count > small { position: absolute; right: var(--pad); bottom: 12px; color: var(--sub); font-size: 12px; font-weight: 400; letter-spacing: 0; }
+.flow { --from: 0; overflow: hidden; touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; }
+.flow:active { cursor: grabbing; }
+.track { display: flex; width: max-content; will-change: transform; }
+.track > li { flex: none; width: var(--w); margin-right: var(--g); }
+.flow img { pointer-events: none; -webkit-user-drag: none; }
+.flow button:focus-visible { outline-offset: -3px; }
+.flow .rev img { aspect-ratio: 3 / 4; border-radius: 0; }
+.flow .rev button > :not(img) { margin-inline: 12px; }
+.rv .more { margin-top: 28px; }
+.rv > small, .rv-top small { position: absolute; right: var(--pad); bottom: 14px; color: var(--sub); font-size: 12px; }
+.rv-top { position: relative; padding: 40px var(--pad) 36px; }
+.rv-top .rvh { font-weight: 600; }
 
 .deal { margin-top: 60px; padding-top: 40px; background: linear-gradient(var(--band) calc(100% - 24px), #fff 0); }
 .deal .top { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; }
@@ -147,12 +161,11 @@ main > .brands { margin-inline: var(--pad); }
 
 /* 리뷰: 사진, 별점, 내용, 제품명, 이름과 날짜. 글 길이가 달라도 제품명 줄은 나란히 맞춘다 */
 .wall { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 12px; }
-.wall.revs { padding-top: 32px !important; }
 .rev button { display: flex; flex-direction: column; width: 100%; height: 100%; overflow: visible; border-radius: 0; color: inherit; }
 .rev img { aspect-ratio: 1; object-fit: cover; border-radius: 16px; background: var(--tile); }
 .stars { display: flex; gap: 1px; margin: 12px 0 5px; }
-.stars svg { width: 15px; height: 15px; fill: var(--ink); }
-.stars .off { fill: #dcdcde; }
+.stars svg { width: 15px; height: 15px; fill: var(--point); }
+.stars .off { fill: #e2dcde; }
 .say { line-height: 1.55; }
 .rev b { margin-top: auto; padding-top: 10px; font-size: 13px; font-weight: 600; }
 .by { display: flex; gap: 8px; color: var(--sub); font-size: 12px; }
@@ -209,7 +222,6 @@ main > .brands { margin-inline: var(--pad); }
   .hero span { left: 44px; top: 52px; font-size: 16px; }
   .hero b { margin-bottom: 14px; font-size: 44px; }
   .sec { padding-top: 84px; }
-  .sec.near { padding-top: 56px; }
   h2 { font-size: 30px; }
   .top { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-bottom: 20px; }
   .top:has(> div > h2) { align-items: center; margin-bottom: 20px; }
@@ -222,16 +234,19 @@ main > .brands { margin-inline: var(--pad); }
   .boxes.four, .wall.revs { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px 14px; }
   .wall { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
   .more { margin-top: 38px; }
-  .count { margin-top: 84px; padding-block: 56px 58px; font-size: 32px; }
-  .count .b { flex-basis: auto; }
-  .count .n { gap: 12px; margin: 6px 0 0 16px; }
-  .count .n > [aria-hidden] { gap: 6px; font-size: 62px; }
+  .rv { --w: 238px; --g: 6px; margin-top: 84px; }
+  .rvh { font-size: 28px; }
+  .rv .rvh { padding: 0 36px 22px; border-radius: 0 0 32px 32px; }
+  .rv .rvh::before, .rv .rvh::after { left: -31.5px; width: 32px; height: 32px; background: radial-gradient(circle at 0 100%, #0000 31.5px, #fff 32px); }
+  .rv .rvh::after { left: auto; right: -31.5px; }
+  .dgs { gap: 5px; font-size: 52px; }
   .dg { border-radius: 14px; }
+  .flow .rev button > :not(img) { margin-inline: 16px; }
+  .rv .more { margin-top: 34px; }
+  .rv-top { padding: 64px var(--pad) 52px; }
   .deal { margin-top: 84px; padding-top: 52px; }
   .deal .top > span { font-size: 16px; }
   .rail > li { flex-basis: 30%; }
-  .rail.four { gap: 14px; }
-  .rail.four > li { flex-basis: calc((100% - 42px) / 4); }
   .rail.peek { gap: 18px; }
   .rail.peek > li { flex-basis: 38%; }
   .brands { gap: 24px 12px; margin-top: 24px; }

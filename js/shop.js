@@ -76,13 +76,54 @@
   /* ---------- 리뷰 ---------- */
   put("#revs", REVIEWS, ([id, n, text, who, day]) => `<li class="rev"><button data-open="${id}"><img src="assets/review-${id}.webp" alt="" width="600" height="600" loading="lazy">
     <span class="stars" role="img" aria-label="별점 5점 만점에 ${n}점">${star.repeat(n)}${star.replace("<svg", '<svg class="off"').repeat(5 - n)}</span><span class="say">${text}</span><b>${byId(id).name}</b><span class="by">${who}<time class="num" datetime="${day.replaceAll(".", "-")}">${day}</time></span></button></li>`);
-  // 리뷰 건수: 흰 칸마다 숫자가 굴러가 멈춘다. 처음 보일 때 한 번만 움직인다
+  // 리뷰 건수: 칸마다 숫자가 굴러가 멈춘다. 처음 보일 때 한 번만 움직인다
   const count = $("#count");
   if (count) {
     const t = R.reviewTotal.toLocaleString("ko-KR"); let k = 0;
-    $(".n", count).innerHTML = `<span aria-hidden="true">${[...t].map(c => /\d/.test(c) ? `<span class="dg"><span style="--n:${c};--d:${k++ * 90}ms">${"0123456789".split("").join("<br>")}</span></span>` : `<span class="cm">${c}</span>`).join("")}</span><span class="sr">${t}</span>건`;
+    $(".n", count).innerHTML = `<span class="dgs" aria-hidden="true">${[...t].map(c => /\d/.test(c) ? `<span class="dg"><span style="--n:${c};--d:${k++ * 90}ms">${[..."0123456789"].join("<br>")}</span></span>` : `<span class="cm">${c}</span>`).join("")}</span><span class="sr">${t}</span>건`;
     new IntersectionObserver((e, io) => { if (e[0].isIntersecting) { io.disconnect(); count.classList.add("on"); } }, { threshold: .4 }).observe(count);
   }
+  /* 오른쪽으로 끝없이 흐르는 줄. 마우스를 올리거나 누르고 있으면 멈추고, 손으로 밀 수도 있다.
+     같은 묶음을 이어 붙이고 한 묶음만큼 지나면 되돌려서 이음매가 보이지 않는다 */
+  const calm = matchMedia("(prefers-reduced-motion: reduce)");
+  const flow = (host, speed) => {
+    const track = host.firstElementChild, own = [...track.children];
+    let set = 0, pad = 0, x = 0, rate = 0, last = 0, raf = 0, seen = false, over = false, focus = false, drag = null, skip = false;
+    const goal = () => over || focus || calm.matches ? 0 : 1;
+    const draw = () => { track.style.transform = `translate3d(${x - set}px,0,0)`; };
+    const wrap = () => { x = ((x % set) + set) % set; draw(); };
+    const copy = li => { const c = li.cloneNode(true); c.dataset.copy = ""; c.setAttribute("aria-hidden", "true"); $$("button", c).forEach(b => { b.tabIndex = -1; }); return c; };
+    const fit = () => {
+      $$("[data-copy]", track).forEach(c => c.remove());
+      const old = set; set = (own[1].getBoundingClientRect().left - own[0].getBoundingClientRect().left) * own.length;
+      pad = parseFloat(getComputedStyle(host).getPropertyValue("--from")) || 0;
+      track.prepend(...own.map(copy)); for (let i = Math.ceil(host.clientWidth / set); i > 0; i--) track.append(...own.map(copy));
+      x = old ? x / old * set : pad; draw(); };
+    const tick = t => { raf = 0; const dt = Math.min(t - last, 64) / 1000; last = t;
+      if (!drag) { const g = goal(); rate += (g - rate) * (1 - Math.exp(-dt / .25)); if (Math.abs(g - rate) < .003) rate = g; if (rate) { x += rate * speed * dt; wrap(); } }
+      if (seen && !drag && (rate || goal())) raf = requestAnimationFrame(tick); };
+    const run = () => { if (!raf && seen) { last = performance.now(); raf = requestAnimationFrame(tick); } };
+    host.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") over = true; });
+    host.addEventListener("pointerleave", () => { over = false; run(); });
+    host.addEventListener("pointerdown", e => { if (e.button) return; drag = { id: e.pointerId, from: e.clientX, at: e.clientX, t: e.timeStamp, v: 0, on: false }; });
+    host.addEventListener("pointermove", e => { if (!drag || e.pointerId !== drag.id) return;
+      if (!drag.on && Math.abs(e.clientX - drag.from) > 6) { drag.on = true; host.setPointerCapture(drag.id); }
+      if (!drag.on) return; const dx = e.clientX - drag.at, dt = Math.max(e.timeStamp - drag.t, 1); drag.v = drag.v * .6 + dx / dt * 1000 * .4; drag.at = e.clientX; drag.t = e.timeStamp; x += dx; wrap(); });
+    const drop = e => { if (!drag || e.pointerId !== drag.id) return; if (drag.on) { rate = Math.max(-40, Math.min(40, drag.v / speed)); skip = true; setTimeout(() => { skip = false; }); } else rate = 0; drag = null; run(); };
+    host.addEventListener("pointerup", drop); host.addEventListener("pointercancel", drop);
+    host.addEventListener("click", e => { if (skip) { e.preventDefault(); e.stopPropagation(); } }, true);
+    host.addEventListener("dragstart", e => e.preventDefault());
+    host.addEventListener("wheel", e => { if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return; e.preventDefault(); x -= e.deltaX; wrap(); }, { passive: false });
+    host.addEventListener("focusin", e => { if (!e.target.matches(":focus-visible")) return; focus = true; rate = 0; host.scrollLeft = 0;
+      x = pad - (e.target.closest("li").getBoundingClientRect().left - own[0].getBoundingClientRect().left); draw(); });
+    host.addEventListener("focusout", () => { focus = false; run(); });
+    calm.addEventListener("change", run);
+    new ResizeObserver(fit).observe(host);
+    new IntersectionObserver(e => { seen = e[0].isIntersecting; run(); }).observe(host);
+    // 옆에서 들어올 사진을 미리 받아 둔다
+    new IntersectionObserver((e, io) => { if (e[0].isIntersecting) { io.disconnect(); $$("img", track).forEach(m => { m.loading = "eager"; }); } }, { rootMargin: "600px" }).observe(host);
+  };
+  $$(".flow").forEach(f => flow(f, 36));
 
   /* ---------- 스타일 태그 ---------- */
   put("#styles", STYLES, ([id, t, , alt]) => `<li><a href="style.html#${id}"><img src="assets/style-${id}.webp" alt="${alt}" width="900" height="1200" loading="lazy"><span class="over"><em>STYLE PICK</em><b>${t}</b><i>전체 코디 보기${next}</i></span></a></li>`);
