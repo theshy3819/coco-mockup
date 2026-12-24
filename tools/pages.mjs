@@ -2,7 +2,7 @@
 // 쓰는 법: node tools/pages.mjs
 import { readFileSync, writeFileSync } from "node:fs";
 
-const ROOT = new URL("../", import.meta.url), V = 3;
+const ROOT = new URL("../", import.meta.url), V = 4;
 const MALL = "2ndcoco";
 const LOGO = readFileSync(new URL("tools/logo-path.txt", ROOT), "utf8").trim();   // 본명조 400 (SIL OFL) 윤곽선
 const NAV = [["index", "홈"], ["best", "Best select"], ["deal", "연말 특가"], ["celeb", "Celeb style"], ["brand", "브랜드"], ["price", "가격대별"], ["review", "리뷰"]];
@@ -31,7 +31,7 @@ const home = `
 
   <section class="sec">
     ${title("스타일 태그", "STYLE TAG", moreTo("style.html", "스타일 태그"))}
-    <ul class="rail peek" id="styles"></ul><div class="dots"></div>
+    <div class="edge"><ul class="rail peek" id="styles"></ul>${ARR}</div><div class="dots"></div>
   </section>
 
   <section class="sec deal">
@@ -47,7 +47,7 @@ const home = `
 
   <section class="sec">
     ${title("셀러브리티", `CELEBRITY PICK${SAMPLE}`, moreTo("celeb.html", "셀러브리티"))}
-    <ul class="rail peek mid" id="celebs"></ul><div class="dots"></div>
+    <div class="edge"><ul class="rail peek mid" id="celebs"></ul>${ARR}</div><div class="dots"></div>
   </section>
 
   <section class="sec">

@@ -123,6 +123,11 @@ main > .brands { margin-inline: var(--pad); }
 .rail { display: flex; gap: 12px; margin: 0 calc(var(--pad) * -1); padding: 0 var(--pad); overflow-x: auto; scrollbar-width: none; scroll-snap-type: x proximity; scroll-padding: 0 var(--pad); }
 .rail > li { flex: 0 0 44%; scroll-snap-align: start; }
 .rail .price i { font-size: 17px; }
+.rail, .tabs, .tt { user-select: none; -webkit-user-select: none; }
+.held, .free { scroll-snap-type: none; }
+.held, .held * { cursor: grabbing !important; }
+/* 사진 줄의 화살표는 사진 양옆에 띄운다. 마우스를 쓰는 화면에서만 보인다 */
+.edge { position: relative; }
 
 /* 사진 카드: 스타일 태그와 셀러브리티 */
 .peek > li { flex-basis: 70%; }
@@ -264,11 +269,18 @@ main > .brands { margin-inline: var(--pad); }
   .look h2 { margin-top: 0; font-size: 26px; }
   .sheet { width: 440px; margin: auto; border-radius: 24px; padding: 28px; }
 }
-@media (min-width: 600px) and (hover: hover) {
+@media (min-width: 360px) and (hover: hover) {
   .arr { display: flex; gap: 6px; }
   .arr button { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%; background: #fff; box-shadow: inset 0 0 0 1px var(--line); transition: opacity .2s; }
   .arr button:first-child svg { transform: scaleX(-1); }
   .arr button:disabled { opacity: .4; cursor: default; }
+}
+@media (hover: hover) {
+  .edge .arr { display: block; }
+  .edge .arr button { position: absolute; z-index: 2; top: 50%; left: calc(14px - var(--pad)); display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: #fff; color: var(--ink); box-shadow: 0 2px 14px rgb(0 0 0 / .16); translate: 0 -50%; transition: opacity .2s, visibility .2s; }
+  .edge .arr button + button { left: auto; right: calc(14px - var(--pad)); }
+  .edge .arr button:first-child svg { transform: scaleX(-1); }
+  .edge .arr button:disabled { opacity: 0; visibility: hidden; }
 }
 @media (min-width: 960px) {
   :root { --col: 880px; --pad: 36px; }

@@ -104,7 +104,7 @@
       if (seen && !drag && (rate || goal())) raf = requestAnimationFrame(tick); };
     const run = () => { if (!raf && seen) { last = performance.now(); raf = requestAnimationFrame(tick); } };
     host.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") over = true; });
-    host.addEventListener("pointerleave", () => { over = false; run(); });
+    host.addEventListener("pointerleave", () => { over = false; if (drag && !drag.on) drag = null; run(); });
     host.addEventListener("pointerdown", e => { if (e.button) return; drag = { id: e.pointerId, from: e.clientX, at: e.clientX, t: e.timeStamp, v: 0, on: false }; });
     host.addEventListener("pointermove", e => { if (!drag || e.pointerId !== drag.id) return;
       if (!drag.on && Math.abs(e.clientX - drag.from) > 6) { drag.on = true; host.setPointerCapture(drag.id); }
@@ -158,13 +158,32 @@
     tabs("#bands", Object.keys(BANDS), on, draw); draw(on);
   }
 
-  /* ---------- 옆으로 넘기는 줄: 화살표 또는 점 ---------- */
-  const ends = $$(".rail").map(rail => { const go = $$("[data-go]", rail.parentElement), dots = $(".dots", rail.parentElement), size = rail.children.length, max = () => rail.scrollWidth - rail.clientWidth, mid = rail.classList.contains("mid");
+  /* ---------- 옆으로 넘기는 줄: 마우스로 밀기, 화살표, 점 ---------- */
+  // 마우스로 잡고 민다. 손가락과 트랙패드는 브라우저의 스크롤을 그대로 쓴다
+  const glide = () => calm.matches ? "auto" : "smooth";
+  const swipe = (el, settle = x => x) => { let d = null, skip = false, back = 0;
+    el.addEventListener("pointerdown", e => { if (e.pointerType !== "mouse" || e.button || el.scrollWidth <= el.clientWidth + 1) return; d = { id: e.pointerId, from: e.clientX, at: e.clientX, t: e.timeStamp, v: 0, left: el.scrollLeft, on: false }; });
+    el.addEventListener("pointermove", e => { if (!d || e.pointerId !== d.id) return; if (!(e.buttons & 1)) { if (!d.on) d = null; return; }
+      if (!d.on && Math.abs(e.clientX - d.from) > 6) { d.on = true; d.left = el.scrollLeft; d.from = e.clientX; clearTimeout(back); el.setPointerCapture(d.id); el.classList.add("held"); }
+      if (!d.on) return; d.v = d.v * .6 + (e.clientX - d.at) / Math.max(e.timeStamp - d.t, 1) * .4; d.at = e.clientX; d.t = e.timeStamp; el.scrollLeft = d.left - (e.clientX - d.from); });
+    const drop = e => { if (!d || e.pointerId !== d.id) return; const { on, v, t } = d; d = null; if (!on) return;
+      skip = true; setTimeout(() => { skip = false; }); el.classList.remove("held"); el.classList.add("free");
+      el.scrollTo({ left: settle(el.scrollLeft - (e.timeStamp - t > 80 ? 0 : v * 260)), behavior: glide() }); back = setTimeout(() => el.classList.remove("free"), 700); };
+    el.addEventListener("pointerup", drop); el.addEventListener("pointercancel", drop);
+    el.addEventListener("click", e => { if (skip) { e.preventDefault(); e.stopPropagation(); } }, true);
+    el.addEventListener("dragstart", e => e.preventDefault()); };
+  $$(".tabs, .tt").forEach(el => swipe(el));
+  const ends = $$(".rail").map(rail => { const sec = rail.closest(".sec"), go = $$("[data-go]", sec), dots = $(".dots", sec), size = rail.children.length, max = () => rail.scrollWidth - rail.clientWidth, mid = rail.classList.contains("mid");
     // 가운데 맞춤 줄에서 k번째 사진이 가운데 오는 위치
     const spot = k => { const c = rail.children[k]; return mid ? Math.min(Math.max(c.offsetLeft - rail.offsetLeft - (rail.clientWidth - c.offsetWidth) / 2, 0), max()) : max() * k / (size - 1); };
-    go.forEach(b => { b.innerHTML = next; b.addEventListener("click", () => rail.scrollBy({ left: b.dataset.go * rail.clientWidth * .7, behavior: "smooth" })); });
+    // 각 사진이 제자리에 서는 위치와, 어떤 위치에서 가장 가까운 자리
+    const rest = [...rail.children].map((_, k) => () => mid ? spot(k) : Math.min(rail.children[k].offsetLeft - rail.children[0].offsetLeft, max())), near = x => rest.map(f => f()).reduce((a, b) => Math.abs(b - x) < Math.abs(a - x) ? b : a);
+    swipe(rail, near);
+    // 화살표: 보이는 만큼 넘기되 사진이 잘리지 않는 자리에 세운다. 가운데 맞춤 줄은 한 장씩 넘긴다
+    go.forEach(b => { b.innerHTML = next; b.addEventListener("click", () => { const w = +b.dataset.go, x = rail.scrollLeft, step = rail.children[1].offsetLeft - rail.children[0].offsetLeft;
+      const to = near(x + w * step * (mid ? 1 : Math.max(1, Math.floor(rail.clientWidth / step) - 1))); rail.scrollTo({ left: Math.abs(to - x) < 4 ? (w > 0 ? max() : 0) : to, behavior: glide() }); }); });
     if (dots) { dots.innerHTML = [...rail.children].map((_, i) => `<button aria-label="${i + 1}번째 사진 보기"></button>`).join("");
-      dots.addEventListener("click", e => { const i = $$("button", dots).indexOf(e.target.closest("button")); if (i >= 0) rail.scrollTo({ left: spot(i), behavior: "smooth" }); }); }
+      dots.addEventListener("click", e => { const i = $$("button", dots).indexOf(e.target.closest("button")); if (i >= 0) rail.scrollTo({ left: spot(i), behavior: glide() }); }); }
     const end = () => { if (go.length) { go[0].disabled = rail.scrollLeft < 4; go[1].disabled = rail.scrollLeft > max() - 4; }
       if (dots) { const x = rail.scrollLeft, i = x < 4 ? 0 : x > max() - 4 ? size - 1 : [...rail.children].reduce((a, _, k) => Math.abs(spot(k) - x) < Math.abs(spot(a) - x) ? k : a, 0); $$("button", dots).forEach((d, k) => k === i ? d.setAttribute("aria-current", "true") : d.removeAttribute("aria-current")); } };
     if (mid) rail.scrollTo({ left: spot(1), behavior: "instant" });
