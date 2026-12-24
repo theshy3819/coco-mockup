@@ -52,7 +52,7 @@ main { min-height: 60vh; }
 
 .sec { padding: 60px var(--pad) 0; }
 h1, h2 { font-size: 24px; line-height: 1.35; font-weight: 600; letter-spacing: -.04em; white-space: nowrap; }
-.sheet h2, .look h2 { white-space: normal; }
+.sheet h2, .lk h1, .lk h2 { white-space: normal; }
 .top { margin-bottom: 12px; }
 .top:has(> div > h2) { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 16px; }
 .top p, .head p { color: var(--sub); }
@@ -133,11 +133,11 @@ main > .brands { margin-inline: var(--pad); }
 /* 사진 줄의 화살표는 사진 양옆에 띄운다. 마우스를 쓰는 화면에서만 보인다 */
 .edge { position: relative; }
 
-/* 사진 카드: 스타일 태그와 셀러브리티 */
+/* 콘텐츠 사진 카드: 스타일 태그와 Celeb style */
 .peek > li { flex-basis: 70%; }
 .peek.mid > li { scroll-snap-align: center; }
-.peek a, .peek button, .wall button { position: relative; display: block; width: 100%; overflow: hidden; border-radius: 20px; color: #fff; }
-.peek img, #celebs img { aspect-ratio: 3 / 4; object-fit: cover; background: var(--tile); }
+.looks a { position: relative; display: block; width: 100%; overflow: hidden; border-radius: 20px; color: #fff; }
+.looks img { aspect-ratio: 3 / 4; object-fit: cover; background: var(--tile); }
 .over { position: absolute; inset: auto 0 0; display: flex; flex-direction: column; align-items: flex-start; padding: 70px 18px 20px; background: linear-gradient(transparent, rgb(20 18 18 / .64) 64%); }
 .over em { margin-bottom: 8px; padding: 3px 11px; border: 1px solid rgb(255 255 255 / .55); border-radius: 14px; font-size: 12px; font-style: normal; font-weight: 600; }
 .over b { font-size: 18px; font-weight: 700; line-height: 1.4; letter-spacing: -.03em; }
@@ -182,13 +182,71 @@ main > .brands { margin-inline: var(--pad); }
 .rev b { margin-top: auto; padding-top: 10px; font-size: 13px; font-weight: 600; }
 .by { display: flex; gap: 8px; color: var(--sub); font-size: 12px; }
 
-/* 스타일 태그 페이지: 사진 한 장과 그 차림의 상품 */
-.look { padding: 12px var(--pad) 44px; scroll-margin-top: var(--stuck); }
-.look > img { aspect-ratio: 3 / 4; object-fit: cover; border-radius: 20px; background: var(--tile); }
-.look h2 { margin: 18px 0 8px; font-size: 21px; }
-.look .row:first-child { border-top: 0; }
-.look .row .ph { border-radius: 12px; }
-.look .btn { width: 100%; margin-top: 10px; border-radius: 24px; gap: 8px; }
+/* 콘텐츠 상세: 전신 사진 위에 상품마다 점을 찍고, 옆에 착장 정보를 둔다 */
+.lk { display: grid; grid-template-columns: minmax(0, 1fr); padding: 14px var(--pad) 0; }
+.lk > * { min-width: 0; }
+#lkHead { padding-bottom: 18px; }
+#lkHead > a { display: inline-flex; align-items: center; gap: 3px; min-height: 44px; margin-left: -4px; padding-right: 8px; color: var(--sub); }
+#lkHead h1 { font-size: 26px; outline: 0; }
+#lkHead p { margin-top: 6px; color: var(--sub); }
+#lkHead .lk-who { color: var(--ink); }
+.lk-who b { margin-right: 8px; }
+.lk-who small, #lkInfo h2 small { margin-left: 8px; color: var(--sub); font-size: 12px; font-weight: 400; letter-spacing: 0; }
+#lkShot { position: relative; align-self: start; margin: 0 calc(var(--pad) * -1); overflow: hidden; background: var(--tile); }
+#lkShot > img { aspect-ratio: 3 / 4; object-fit: cover; }
+.dot { position: absolute; z-index: 1; width: 44px; height: 44px; margin: -22px; display: grid; place-items: center; animation: dot .4s var(--ease) var(--d) backwards; }
+.dot::before { content: ""; box-sizing: border-box; width: 24px; height: 24px; border: 8px solid rgb(31 31 33 / .74); border-radius: 50%; background: #fff; transition: border-width .2s var(--ease), border-color .2s var(--ease), box-shadow .2s var(--ease); }
+.dot.on::before { border-color: #fff; background: var(--ink); box-shadow: 0 1px 8px rgb(0 0 0 / .34); }
+.dot:focus-visible { outline-offset: -8px; border-radius: 50%; }
+@keyframes dot { from { opacity: 0; transform: scale(.3); } }
+.tip { position: absolute; z-index: 3; display: flex; align-items: center; gap: 10px; width: max-content; max-width: min(250px, 100% - 16px); padding: 7px 14px 7px 7px; border-radius: 14px; background: rgb(255 255 255 / .95); box-shadow: 0 3px 18px rgb(0 0 0 / .18); opacity: 0; visibility: hidden; transform: translateY(4px); transition: opacity .2s, visibility .2s, transform .2s var(--ease); }
+.tip.on { opacity: 1; visibility: visible; transform: none; }
+.tip img { flex: none; width: 62px; aspect-ratio: 1; object-fit: cover; border-radius: 9px; background: var(--tile); }
+.tip > span, #lkInfo li span { min-width: 0; }
+.tip small, .tip b, #lkInfo li small, #lkInfo li b { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tip > span > small { color: var(--sub); font-size: 11px; line-height: 1.4; }
+.tip > span > b { font-size: 13px; font-weight: 500; line-height: 1.4; }
+.tip .price b { font-size: 14px; }
+.tip .price small, .tip .price i { font-size: 11px; }
+.tip .price > b, .tip .price > i { display: inline; }
+/* 모두 볼 때는 작은 이름표를 양옆에 세워 옷이 가려지지 않게 한다 */
+.whole .tip { max-width: 36%; padding: 6px 10px; border-radius: 10px; box-shadow: 0 1px 8px rgb(0 0 0 / .12); }
+.whole .tip img, .whole .tip .price small, .whole .tip .price i { display: none; }
+.whole .tip > span > small { display: none; }
+.whole .tip > span > b { font-size: 12px; white-space: normal; }
+.whole .tip .price b { font-size: 13px; }
+.whole .dot { pointer-events: none; }
+.whole .dot::before { width: 16px; height: 16px; border-width: 4px; }
+.leads { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.leads line { stroke: rgb(31 31 33 / .7); stroke-width: 1; filter: drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px rgb(255 255 255 / .7)); }
+.every { position: absolute; z-index: 4; left: 12px; bottom: 12px; display: flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 15px 0 12px; border-radius: 20px; background: rgb(255 255 255 / .94); font-size: 13px; font-weight: 600; }
+.every::after { content: ""; position: absolute; inset: -2px 0; }
+.others { padding: 12px 0 0; }
+.others .rail { gap: 8px; }
+.rail#others > li { flex-basis: 72px; }
+#others a { position: relative; display: block; overflow: hidden; border-radius: 10px; }
+#others img { aspect-ratio: 3 / 4; object-fit: cover; background: var(--tile); }
+#others a::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: rgb(255 255 255 / .34); transition: background-color .2s; }
+#others [aria-current]::after { background: none; box-shadow: inset 0 0 0 2px var(--ink); }
+#lkInfo { padding-top: 36px; }
+#lkInfo h2 { font-size: 21px; }
+#lkInfo dl { display: grid; grid-template-columns: repeat(4, 1fr); margin: 12px 0 8px; padding: 12px 0; border-radius: 14px; background: var(--band); text-align: center; }
+#lkInfo dt { color: var(--sub); font-size: 12px; }
+#lkInfo dd { font-size: 15px; font-weight: 700; }
+#lkInfo li button { display: flex; align-items: center; gap: 14px; width: calc(100% + 20px); margin: 0 -10px; padding: 10px; border-radius: 16px; transition: background-color .2s; }
+#lkInfo li.on button { background: var(--band); }
+#lkInfo li img { flex: none; width: 78px; aspect-ratio: 1; object-fit: cover; border-radius: 12px; background: var(--tile); }
+#lkInfo li small { color: var(--sub); font-size: 12px; }
+#lkInfo li b { font-size: 15px; font-weight: 600; line-height: 1.4; }
+#lkInfo .how { display: block; color: var(--sub); font-size: 13px; }
+#lkInfo .how i { margin-right: 6px; color: var(--ink); font-style: normal; font-weight: 600; }
+#lkInfo li .price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 6px; margin-top: 2px; }
+#lkInfo li .price i { margin: 0; }
+#lkInfo li .price b { font-weight: 700; }
+#lkInfo .btn { width: 100%; margin-top: 14px; border-radius: 24px; gap: 8px; }
+#lkTip { display: grid; gap: 18px; padding-top: 52px; }
+#lkTip img { aspect-ratio: 3 / 4; object-fit: cover; border-radius: 20px; background: var(--tile); }
+#lkTip p { margin-top: 8px; font-size: 16px; line-height: 1.7; }
 
 .foot { margin-top: 64px; padding-inline: var(--pad); }
 .foot .logo { height: 19px; }
@@ -209,13 +267,14 @@ main > .brands { margin-inline: var(--pad); }
   .join-p { display: none !important; }
   .app-p { display: flex !important; }
 }
-/* 셀러브리티 페이지: 휴대폰에서는 사진이 작아 글을 사진 아래에 둔다 */
+/* 콘텐츠 모아보기: 휴대폰에서는 사진이 작아 글을 사진 아래에 둔다 */
 @media (max-width: 599px) {
-  .wall button { border-radius: 0; color: var(--ink); overflow: visible; }
-  #celebs.wall img { border-radius: 16px; }
+  .wall.looks a { overflow: visible; border-radius: 0; color: var(--ink); }
+  .wall.looks img { border-radius: 16px; }
   .wall .over { position: static; padding: 12px 2px 0; background: none; }
   .wall .over em { margin-bottom: 4px; padding: 0; border: 0; color: var(--sub); font-weight: 400; }
   .wall .over b { font-size: 15px; }
+  .wall .over > i { display: none; }
   .wall .over .price * { color: var(--ink) !important; }
   .wall .who { left: 10px; top: 10px; }
 }
@@ -223,6 +282,9 @@ main > .brands { margin-inline: var(--pad); }
   .promo { font-size: 13px; }
   .promo .logo { height: 17px; }
   .promo i { display: none; }
+  .tip { padding: 6px 10px 6px 6px; gap: 8px; }
+  .tip img { width: 46px; }
+  .tip > span > small { display: none; }
 }
 @media (min-width: 600px) {
   :root { --pad: 28px; }
@@ -272,8 +334,19 @@ main > .brands { margin-inline: var(--pad); }
   .small { gap: 28px 14px; }
   .small .price i { display: inline; }
   .small .nm { font-size: 14px; }
-  .look { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; align-items: center; padding-bottom: 56px; }
-  .look h2 { margin-top: 0; font-size: 26px; }
+  /* 넓은 화면: 왼쪽에 전신 사진이 한눈에 들어오고, 오른쪽에 제목과 착장 정보가 이어진다 */
+  .lk { grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); grid-template-rows: auto 1fr; grid-template-areas: "l h" "l i" "t t"; column-gap: 32px; padding-top: 24px; }
+  #lkHead { grid-area: h; padding-bottom: 28px; }
+  #lkHead > a { margin-top: -10px; }
+  #lkHead h1 { font-size: 27px; }
+  .lk-l { grid-area: l; align-self: start; }
+  #lkShot { margin: 0; border-radius: 20px; }
+  .others { padding-top: 12px; }
+  .others .rail { margin: 0; padding: 0; scroll-padding: 0; }
+  .rail#others > li { flex-basis: calc((100% - 40px) / 6); }
+  #lkInfo { grid-area: i; padding-top: 0; }
+  #lkInfo li img { width: 72px; }
+  #lkTip { grid-area: t; grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr); align-items: center; gap: 36px; padding-top: 72px; }
   .sheet { width: 440px; margin: auto; border-radius: 24px; padding: 28px; }
 }
 @media (min-width: 360px) and (hover: hover) {

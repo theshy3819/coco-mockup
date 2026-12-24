@@ -2,10 +2,10 @@
 // 쓰는 법: node tools/pages.mjs
 import { readFileSync, writeFileSync } from "node:fs";
 
-const ROOT = new URL("../", import.meta.url), V = 5;
+const ROOT = new URL("../", import.meta.url), V = 6;
 const MALL = "2ndcoco";
 const LOGO = readFileSync(new URL("tools/logo-path.txt", ROOT), "utf8").trim();   // 본명조 400 (SIL OFL) 윤곽선
-const NAV = [["index", "홈"], ["best", "Best select"], ["deal", "연말 특가"], ["celeb", "Celeb style"], ["brand", "브랜드"], ["price", "가격대별"], ["review", "리뷰"]];
+const NAV = [["index", "홈"], ["best", "Best select"], ["deal", "연말 특가"], ["content", "콘텐츠"], ["brand", "브랜드"], ["price", "가격대별"], ["review", "리뷰"]];
 const ARR = '<div class="arr"><button data-go="-1" aria-label="이전"></button><button data-go="1" aria-label="다음"></button></div>';
 const title = (h, sub, more) => `<div class="top"><div><h2>${h}</h2>${sub ? `<p>${sub}</p>` : ""}</div>${more}</div>`;
 const moreTo = (href, what) => `<a class="all" href="${href}" aria-label="${what} 더보기">더보기</a>`;
@@ -30,8 +30,8 @@ const home = `
   </section>
 
   <section class="sec">
-    ${title("스타일 태그", "STYLE TAG", moreTo("style.html", "스타일 태그"))}
-    <div class="edge"><ul class="rail peek" id="styles"></ul>${ARR}</div><div class="dots"></div>
+    ${title("스타일 태그", "STYLE TAG", moreTo("content.html?t=style", "스타일 태그"))}
+    <div class="edge"><ul class="rail peek looks" id="styles"></ul>${ARR}</div><div class="dots"></div>
   </section>
 
   <section class="sec deal">
@@ -46,8 +46,8 @@ const home = `
   </section>
 
   <section class="sec">
-    ${title("셀러브리티", `CELEBRITY PICK${SAMPLE}`, moreTo("celeb.html", "셀러브리티"))}
-    <div class="edge"><ul class="rail peek mid" id="celebs"></ul>${ARR}</div><div class="dots"></div>
+    ${title("셀러브리티", `CELEBRITY PICK${SAMPLE}`, moreTo("content.html?t=celeb", "셀러브리티"))}
+    <div class="edge"><ul class="rail peek mid looks" id="celebs"></ul>${ARR}</div><div class="dots"></div>
   </section>
 
   <section class="sec">
@@ -67,9 +67,13 @@ const PAGES = {
   deal: ["연말 특가", `
   ${head("연말 특가", "12월 31일까지 이 가격이에요", '<span class="num left" data-timer></span>')}
   <ul class="boxes four" id="deals"></ul>`],
-  celeb: ["Celeb style", `
-  ${head("셀러브리티", `누르면 착용한 상품을 볼 수 있어요${SAMPLE}`)}
-  <ul class="wall" id="celebs"></ul>`],
+  content: ["콘텐츠", `
+  ${head("콘텐츠", `사진을 누르면 입은 상품을 하나씩 볼 수 있어요${SAMPLE}`, tt("kinds", "콘텐츠 종류"))}
+  <ul class="wall looks" id="contents"></ul>`],
+  look: ["콘텐츠", `
+  <div class="lk"><header id="lkHead"></header><div class="lk-l"><figure id="lkShot"></figure>
+      <section class="sec others" aria-label="다른 콘텐츠"><ul class="rail" id="others"></ul></section></div>
+    <section id="lkInfo"></section><section id="lkTip"></section></div>`],
   brand: ["브랜드", `
   ${head("브랜드별로 보기")}
   <div class="brands" id="brands"></div>
@@ -81,9 +85,6 @@ const PAGES = {
   review: ["리뷰", `
   <div class="rv-top">${count("h1")}${SAMPLE}</div>
   <ul class="wall revs" id="revs"></ul>`],
-  style: ["스타일 태그", `
-  ${head("스타일 태그", "사진 속 상품을 한 번에 볼 수 있어요")}
-  <div id="looks"></div>`],
 };
 
 const page = (key, [name, main]) => `<!doctype html>
@@ -110,7 +111,7 @@ const page = (key, [name, main]) => `<!doctype html>
     <p class="join-p"><span id="promo"></span><button data-claim="all">받기</button></p>
     <p class="app-p"><span id="appTxt"></span><button id="install">앱 설치</button></p></div>
   <form class="find" action="best.html" role="search" data-icon="search"><input type="search" name="q" placeholder="찾는 상품이 있나요?" aria-label="상품 검색" enterkeyhint="search" autocomplete="off"></form>
-  <div class="bar"><nav class="tabs" aria-label="진열 페이지">${NAV.map(([k, n]) => `<a href="${k}.html"${k === key ? ' aria-current="page"' : ""}><span data-t="${n}">${n}</span></a>`).join("")}</nav>
+  <div class="bar"><nav class="tabs" aria-label="진열 페이지">${NAV.map(([k, n]) => `<a href="${k}.html"${k === (key === "look" ? "content" : key) ? ' aria-current="page"' : ""}><span data-t="${n}">${n}</span></a>`).join("")}</nav>
     <button class="ib" data-icon="bag" data-soon aria-label="장바구니"></button></div>
 </header>
 <main>${main}
@@ -142,10 +143,21 @@ const page = (key, [name, main]) => `<!doctype html>
 </div>
 <script src="js/data.js?v=4"></script>
 <script src="js/app.js?v=3"></script>
-<script src="js/shop.js?v=${V}"></script>
+<script src="js/looks.js?v=${V}"></script>
+<script src="js/shop.js?v=${V}"></script>${key === "look" ? `\n<script src="js/look.js?v=${V}"></script>` : ""}
 </body>
 </html>
 `;
 
 for (const [key, p] of Object.entries(PAGES)) writeFileSync(new URL(key + ".html", ROOT), page(key, p));
+// 예전 주소로 들어오면 콘텐츠로 보낸다
+for (const kind of ["style", "celeb"]) writeFileSync(new URL(kind + ".html", ROOT), `<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<title>${MALL}</title>
+<script>location.replace(/^#s[1-6]$/.test(location.hash) ? "look.html?id=" + location.hash.slice(1) : "content.html?t=${kind}")</script>
+<a href="content.html?t=${kind}">콘텐츠로 이동</a>
+</html>
+`);
 console.log(Object.keys(PAGES).join(" "));

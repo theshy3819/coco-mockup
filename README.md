@@ -5,9 +5,11 @@
 
 정적 목업이다. `index.html`이 확정된 홈이고, 메뉴를 누르면 진열 페이지로 이동한다.
 
-- 진열 페이지: `best` / `deal` / `celeb` / `brand` / `price` / `review` / `style` (`.html`)
+- 진열 페이지: `best` / `deal` / `content` / `brand` / `price` / `review` (`.html`)
+- 콘텐츠: `content.html`에 스타일 태그와 Celeb style을 모아 두고, `look.html?id=`에서 사진 속 상품과 착장 정보를 보여 준다. 예전 주소 `style.html`, `celeb.html`은 콘텐츠로 넘어간다.
+- 콘텐츠 자료(제목, 점 위치, 착장 정보): `js/looks.js`, 상세 화면 동작: `js/look.js`
 - 위 페이지는 손으로 고치지 않는다. `tools/pages.mjs`를 고친 뒤 `node tools/pages.mjs`로 다시 만든다.
-- 동작과 진열 자료(브랜드, 스타일 태그, 셀러브리티, 리뷰): `js/shop.js`, 스타일: `css/shop.css`
+- 동작과 진열 자료(브랜드, 리뷰): `js/shop.js`, 스타일: `css/shop.css`
 - 샘플 상품과 혜택 규칙: `js/data.js`, 공통 동작: `js/app.js`, 공통 스타일: `css/base.css`
 - 이전 시안: `drafts.html`에서 `a.html` 비움 / `b.html` 매거진 / `c.html` 쇼윈도를 함께 볼 수 있다. `d.html`은 확정 홈으로 넘어간다.
 - 로고: 본명조(Noto Serif KR, SIL OFL) 400 굵기의 윤곽선. `tools/logo-path.txt`

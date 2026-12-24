@@ -18,24 +18,6 @@
     Petit: ["쁘띠", "b3 b6 b11"], Basic: ["베이직", "w8 s1 a8"], Daily: ["데일리", "b8 b5 s6"], Hour: ["아워", "a1 a9 a2"], Pocket: ["포켓", "a5 a13 a15"],
   };
   const brandOf = id => Object.keys(BRANDS).find(b => BRANDS[b][1].split(" ").includes(id)) || "";
-  // 스타일 태그: 사진 번호, 제목, 사진 속 상품
-  const STYLES = [
-    ["s1", "코트 하나로 끝내는 출근길", "w1 b4", "엘리베이터 거울 앞, 카멜색 롱 코트에 갈색 크로스백을 멘 모습"],
-    ["s2", "포근한 니트로 보내는 주말", "w3 b2", "카페 창가, 크림색 니트에 탄색 토트백을 든 모습"],
-    ["s3", "버건디 한 방울로 완성", "w5 b6", "거울 앞, 회색 블레이저에 버건디 버킷백을 멘 모습"],
-    ["s4", "트렌치에 스니커즈 한 켤레", "w6 s1", "골목길, 베이지 트렌치 코트에 흰 스니커즈를 신고 걷는 모습"],
-    ["s5", "서점 가는 날의 가디건", "w4 b8", "서점, 네이비 가디건에 캔버스 토트백을 든 모습"],
-    ["s6", "흰 셔츠에 골드 포인트", "w8 w10 a2", "창가, 흰 셔츠와 검정 슬랙스에 골드 뱅글을 찬 모습"],
-  ];
-  // 셀러브리티: 사진 번호, 이름, 언제 어디서, 착용 상품. 이름과 사진은 가상 인물이다. 허락받은 사진으로 바꿔 넣는다
-  const CELEBS = [
-    ["c1", "셀럽 A", "2026.11 SNS 게시물", "b7", "검정 가죽 숄더백을 들어 보이는 모습"],
-    ["c2", "셀럽 B", "2026.12 행사장", "a10", "행사장에서 펄 드롭 이어링을 한 모습"],
-    ["c3", "셀럽 C", "2026.11 SNS 게시물", "a6", "노을 지는 옥상에서 베이지 머플러를 두른 모습"],
-    ["c4", "셀럽 D", "2026.12 공항", "w1", "공항에서 카멜색 롱 코트를 입고 걷는 모습"],
-    ["c5", "셀럽 E", "2026.10 화보", "s4", "라운지에서 베이지 슬링백 힐을 신은 모습"],
-    ["c6", "셀럽 F", "2026.10 일상 데일리룩", "a9", "카페에서 가죽 스트랩 시계를 찬 모습"],
-  ];
   // 리뷰: 상품 번호, 별점, 내용, 이름, 날짜. 실제 구매자가 쓴 리뷰로 바꿔 넣는다
   const REVIEWS = [
     ["w1", 5, "어깨선이 자연스럽게 떨어져서 니트 위에 입어도 부해 보이지 않아요.", "이**", "2026.12.18"],
@@ -125,13 +107,25 @@
   };
   $$(".flow").forEach(f => flow(f, 36));
 
-  /* ---------- 스타일 태그 ---------- */
-  put("#styles", STYLES, ([id, t, , alt]) => `<li><a href="style.html#${id}"><img src="assets/style-${id}.webp" alt="${alt}" width="900" height="1200" loading="lazy"><span class="over"><em>STYLE PICK</em><b>${t}</b><i>전체 코디 보기${next}</i></span></a></li>`);
-  put("#looks", STYLES, ([id, t, ids, alt]) => `<section class="look" id="${id}"><img src="assets/style-${id}.webp" alt="${alt}" width="900" height="1200" loading="lazy"><div><h2>${t}</h2><ul>${ids.split(" ").map(x => row(byId(x))).join("")}</ul><button class="btn" data-soon>함께 담기 <span class="num" data-set="${ids}"></span></button></div></section>`);
+  /* ---------- 콘텐츠: 스타일 태그와 Celeb style. 자료는 js/looks.js에 있고, 누르면 착장 정보로 간다 ---------- */
+  const of = k => LOOKS.filter(l => l.kind === k), pill = `<i>착장 정보 보기${next}</i>`;
+  // 홈의 셀러브리티 줄은 대표 상품과 가격을, 모아보기는 사진이 잘 보이게 제목만 적는다
+  const look = (l, _, brief) => { const pid = l.items[0][0], celeb = l.kind === "celeb";
+    return `<li><a href="look.html?id=${l.id}"><img src="assets/${l.kind}-${l.id}.webp" alt="${l.card}" width="900" height="1200" loading="lazy">${celeb ? `<span class="who">${star}${l.who}</span>` : ""}<span class="over">${celeb
+      ? `<em>${l.when}</em>` + (brief === true ? `<b>${l.title}</b>` : `<small>${brandOf(pid)}</small><b>${byId(pid).name}</b><span class="price" data-price="${pid}">${price(byId(pid))}</span>`) : `<em>STYLE PICK</em><b>${l.title}</b>`}${pill}</span></a></li>`; };
+  put("#styles", of("style"), look); put("#celebs", of("celeb"), look);
+  if ($("#contents")) {
+    const KINDS = { "전체": "", "스타일 태그": "style", "Celeb style": "celeb" }, names = Object.keys(KINDS), wall = $("#contents");
+    // 전체에서는 두 종류를 번갈아 보여 준다
+    const draw = (n, tap) => { const l = KINDS[n] ? of(KINDS[n]) : of("style").flatMap((x, i) => [x, of("celeb")[i]]).filter(Boolean);
+      wall.innerHTML = l.map(x => look(x, 0, true)).join(""); if (tap) { fresh(wall); keep("t", KINDS[n] || "all"); } };
+    const on = names.find(n => KINDS[n] && KINDS[n] === ask.get("t")) || names[0]; tabs("#kinds", names, on, draw); draw(on);
+  }
+  // 상세 화면 아래의 작은 사진들: 지금 보는 것과 같은 종류
+  if (PAGE === "look") put("#others", of((LOOKS.find(l => l.id === ask.get("id")) || LOOKS[0]).kind), l => `<li><a href="look.html?id=${l.id}" data-look="${l.id}" aria-label="${l.title}"><img src="assets/look-${l.id}-t.webp" alt="" width="270" height="360"></a></li>`);
   const sums = () => $$("[data-set]").forEach(el => { const s = el.dataset.set.split(" ").reduce((a, id) => a + byId(id).price, 0), c = COCO.S.coupon ? Math.min(Math.floor(s * R.couponRate / 10) * 10, R.couponMax) : 0; el.textContent = won(s - c); });
 
-  /* ---------- 셀러브리티 ---------- */
-  put("#celebs", CELEBS, ([id, who, when, pid, alt]) => `<li><button data-open="${pid}"><img src="assets/celeb-${id}.webp" alt="${alt}" width="900" height="1200" loading="lazy"><span class="who">${star}${who}</span><span class="over"><em>${when}</em><small>${brandOf(pid)}</small><b>${byId(pid).name}</b><span class="price" data-price="${pid}">${price(byId(pid))}</span></span></button></li>`);
+  Object.assign(COCO, { brandOf, sums });   // 콘텐츠 상세(js/look.js)에서도 쓴다
 
   /* ---------- 연말 특가 ---------- */
   const DEALS = P.filter(p => p.orig).sort((a, b) => a.price / a.orig - b.price / b.orig);
@@ -220,5 +214,4 @@
     $("#appTxt").innerHTML = S.points ? "앱으로 더 편하게 보세요" : `<i>앱 설치하면 </i>${pt} 적립`; sums(); };
   document.addEventListener("coco", sync); sync();
   const nav = $(".tabs"), here = $("[aria-current]", nav); if (here) nav.scrollLeft = here.offsetLeft - (nav.clientWidth - here.offsetWidth) / 2;
-  if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: "instant" });
 })();
