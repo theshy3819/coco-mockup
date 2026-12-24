@@ -62,7 +62,7 @@
   const best = $("#best");
   if (best) {
     const n = +best.dataset.n || P.length, word = PAGE === "best" ? (ask.get("q") || "").trim().slice(0, 40) : "", found = $("#found");
-    const draw = (c, tap) => { best.innerHTML = inCat(c).slice(0, n).map(box).join(""); if (found) found.hidden = true; if (tap) { fresh(best); if (PAGE === "best") keep("cat", c); } };
+    const draw = (c, tap) => { best.innerHTML = inCat(c).slice(0, n).map(box).join(""); best.scrollTo({ left: 0, behavior: "instant" }); best.dispatchEvent(new Event("scroll")); if (found) found.hidden = true; if (tap) { fresh(best); if (PAGE === "best") keep("cat", c); } };
     const cat = CATS.includes(ask.get("cat")) ? ask.get("cat") : "전체";
     tabs("#cats", CATS, word ? "" : cat, draw);
     if (word) { const l = seek(word); best.innerHTML = l.map(box).join(""); $(".find input").value = word; found.hidden = false;
@@ -70,7 +70,7 @@
       found.replaceChildren(b, l.length ? ` 상품 ${l.length}개` : " 상품이 없어요. 다른 말로 찾거나 위에서 종류를 골라 주세요."); }
     else draw(cat);
     if (n < P.length) new IntersectionObserver((e, io) => { if (!e[0].isIntersecting) return; io.disconnect();
-      CATS.flatMap(c => inCat(c).slice(0, n)).forEach(p => { new Image().src = p.img; }); }, { rootMargin: "200px" }).observe(best);
+      CATS.flatMap(c => inCat(c).slice(0, 4)).forEach(p => { new Image().src = p.img; }); }, { rootMargin: "200px" }).observe(best);
   }
 
   /* ---------- 리뷰 ---------- */
@@ -177,7 +177,7 @@
     // 가운데 맞춤 줄에서 k번째 사진이 가운데 오는 위치
     const spot = k => { const c = rail.children[k]; return mid ? Math.min(Math.max(c.offsetLeft - rail.offsetLeft - (rail.clientWidth - c.offsetWidth) / 2, 0), max()) : max() * k / (size - 1); };
     // 각 사진이 제자리에 서는 위치와, 어떤 위치에서 가장 가까운 자리
-    const rest = [...rail.children].map((_, k) => () => mid ? spot(k) : Math.min(rail.children[k].offsetLeft - rail.children[0].offsetLeft, max())), near = x => rest.map(f => f()).reduce((a, b) => Math.abs(b - x) < Math.abs(a - x) ? b : a);
+    const near = x => [...rail.children].map((c, k) => mid ? spot(k) : Math.min(c.offsetLeft - rail.children[0].offsetLeft, max())).reduce((a, b) => Math.abs(b - x) < Math.abs(a - x) ? b : a);
     swipe(rail, near);
     // 화살표: 보이는 만큼 넘기되 사진이 잘리지 않는 자리에 세운다. 가운데 맞춤 줄은 한 장씩 넘긴다
     go.forEach(b => { b.innerHTML = next; b.addEventListener("click", () => { const w = +b.dataset.go, x = rail.scrollLeft, step = rail.children[1].offsetLeft - rail.children[0].offsetLeft;

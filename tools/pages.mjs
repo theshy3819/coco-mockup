@@ -2,7 +2,7 @@
 // 쓰는 법: node tools/pages.mjs
 import { readFileSync, writeFileSync } from "node:fs";
 
-const ROOT = new URL("../", import.meta.url), V = 4;
+const ROOT = new URL("../", import.meta.url), V = 5;
 const MALL = "2ndcoco";
 const LOGO = readFileSync(new URL("tools/logo-path.txt", ROOT), "utf8").trim();   // 본명조 400 (SIL OFL) 윤곽선
 const NAV = [["index", "홈"], ["best", "Best select"], ["deal", "연말 특가"], ["celeb", "Celeb style"], ["brand", "브랜드"], ["price", "가격대별"], ["review", "리뷰"]];
@@ -20,7 +20,7 @@ const home = `
 
   <section class="sec">
     <div class="top"><h2>Best select</h2><div class="tt" id="cats" role="group" aria-label="상품 카테고리"></div></div>
-    <ul class="boxes four" id="best" data-n="4"></ul>
+    <div class="edge goods"><ul class="rail four" id="best" data-n="12"></ul>${ARR}</div>
   </section>
 
   <section class="rv">

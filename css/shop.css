@@ -126,6 +126,10 @@ main > .brands { margin-inline: var(--pad); }
 .rail, .tabs, .tt { user-select: none; -webkit-user-select: none; }
 .held, .free { scroll-snap-type: none; }
 .held, .held * { cursor: grabbing !important; }
+/* 상품 줄은 사진 아래에 글이 있어, 화살표를 사진 높이의 가운데에 맞춘다. --cw는 카드 너비 */
+.goods { --cw: 44%; }
+.goods .arr { position: absolute; inset: 0 0 auto; height: 0; padding-top: calc(var(--cw) * 4 / 3); pointer-events: none; }
+.goods .arr button { pointer-events: auto; }
 /* 사진 줄의 화살표는 사진 양옆에 띄운다. 마우스를 쓰는 화면에서만 보인다 */
 .edge { position: relative; }
 
@@ -257,6 +261,9 @@ main > .brands { margin-inline: var(--pad); }
   .deal { margin-top: 84px; padding-top: 52px; }
   .deal .top > span { font-size: 16px; }
   .rail > li { flex-basis: 30%; }
+  .goods { --cw: calc((100% - 42px) / 4); }
+  .rail.four { gap: 14px; }
+  .rail.four > li { flex-basis: calc((100% - 42px) / 4); }
   .rail.peek { gap: 18px; }
   .rail.peek > li { flex-basis: 38%; }
   .brands { gap: 24px 12px; margin-top: 24px; }
