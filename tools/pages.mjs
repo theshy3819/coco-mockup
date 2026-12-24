@@ -2,7 +2,7 @@
 // 쓰는 법: node tools/pages.mjs
 import { readFileSync, writeFileSync } from "node:fs";
 
-const ROOT = new URL("../", import.meta.url), V = 2;
+const ROOT = new URL("../", import.meta.url), V = 3;
 const MALL = "2ndcoco";
 const LOGO = readFileSync(new URL("tools/logo-path.txt", ROOT), "utf8").trim();   // 본명조 400 (SIL OFL) 윤곽선
 const NAV = [["index", "홈"], ["best", "Best select"], ["deal", "연말 특가"], ["celeb", "Celeb style"], ["brand", "브랜드"], ["price", "가격대별"], ["review", "리뷰"]];
@@ -128,7 +128,7 @@ const page = (key, [name, main]) => `<!doctype html>
 </div>
 <aside class="side l" aria-label="가입 혜택">
   <section class="box join">
-    <h2 data-when="before">가입하면 첫 구매에<br>최대 40,000원 할인</h2><h2 data-when="got">혜택이 모두<br>준비됐어요</h2>
+    <h2 data-when="before">가입하면 첫 구매에<br>최대 <em>40,000원</em> 할인</h2><h2 data-when="got">혜택이 모두<br>준비됐어요</h2>
     <dl><div><dt>첫 구매 쿠폰</dt><dd>10%</dd></div><div><dt>가입 적립금<small>10만원부터 사용</small></dt><dd class="num">10,000원</dd></div><div><dt>배송비</dt><dd>무료</dd></div></dl>
     <button class="btn" data-claim="all" data-got="쿠폰가 적용 중">회원가입하고 받기</button>
     <button class="txt" data-soon data-when="before">이미 회원이에요</button>

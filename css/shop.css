@@ -1,6 +1,6 @@
 /* 확정 시안: 가운데 한 칸(최대 880px)과 좌우 칸. 포인트 색은 흰색이다.
    옅은 회색 띠 위에 흰 단추와 흰 칸을 올려 눈에 띄게 하고, 글자는 먹색 하나로만 진하고 옅게 나눈다.
-   장밋빛(--point)은 리뷰 건수와 별점에만 쓴다 */
+   장밋빛(--point)은 늘 보이는 고정 영역(머리글, 하단 메뉴, PC 좌우 칸)과 리뷰 건수, 별점에만 쓴다 */
 :root {
   --ink: #1f1f21; --sub: #6d6d72; --line: #e9e9ea; --tile: #f0f0f0;
   --gain: #1f1f21; --gain-soft: #f5f5f5; --band: #f3f3f4; --edge: #d5d5d8; --point: #9c3b55;
@@ -20,29 +20,30 @@ main { min-height: 60vh; }
 .promo > a { flex: none; padding: 12px 0; }
 .promo .logo { height: 19px; }
 .promo p { display: flex; align-items: center; gap: 12px; white-space: nowrap; }
-.promo b { font-weight: 700; }
+.promo b { color: var(--point); font-weight: 700; }
 .promo i { font-style: normal; }
-.promo button { position: relative; flex: none; min-height: 32px; padding: 0 14px; border-radius: 16px; background: #fff; font-size: 13px; font-weight: 700; }
+.promo button { position: relative; flex: none; min-height: 32px; padding: 0 14px; border-radius: 16px; background: var(--point); color: #fff; font-size: 13px; font-weight: 700; }
 .promo button::after { content: ""; position: absolute; inset: -8px 0; }
-.promo button.got { padding: 0 6px; background: none; font-weight: 400; cursor: default; }
+.promo button.got { padding: 0 6px; background: none; color: var(--ink); font-weight: 400; cursor: default; }
 .app-p { display: none !important; }
 .find { position: relative; display: block; height: var(--find); padding: 8px var(--pad) 4px; }
-.find svg { position: absolute; left: calc(var(--pad) + 16px); top: 20px; width: 20px; height: 20px; color: var(--sub); pointer-events: none; }
+.find svg { position: absolute; left: calc(var(--pad) + 16px); top: 20px; width: 20px; height: 20px; color: var(--point); pointer-events: none; }
 .find input { width: 100%; height: 44px; padding: 0 16px 0 46px; border: 0; border-radius: 14px; background: var(--band); color: var(--ink); font: inherit; font-size: 16px; letter-spacing: -.02em; appearance: none; }
 .find input::placeholder { color: var(--sub); opacity: 1; }
-.find input:focus-visible { outline: 1.5px solid var(--ink); outline-offset: 0; background: #fff; }
+.find input:focus-visible { outline: 1.5px solid var(--point); outline-offset: 0; background: #fff; }
 .bar { display: flex; align-items: center; height: var(--bar); padding-right: calc(var(--pad) - 11px); border-bottom: 1px solid var(--line); }
 .tabs { flex: 1; min-width: 0; display: flex; gap: 20px; height: 100%; padding: 0 24px 0 var(--pad); overflow-x: auto; scrollbar-width: none; mask: linear-gradient(90deg, #000 calc(100% - 24px), #0000); }
 .tabs a { position: relative; flex: none; display: flex; align-items: center; color: var(--sub); }
-.tabs [aria-current]::after { content: ""; position: absolute; inset: auto 0 0; height: 2px; background: var(--ink); }
+.tabs [aria-current]::after { content: ""; position: absolute; inset: auto 0 0; height: 2.5px; border-radius: 2px 2px 0 0; background: var(--point); }
 
 /* 글씨 탭: 고른 것만 진하게. 굵은 폭을 미리 잡아 옆 글자가 밀리지 않는다 */
 .tt { display: flex; gap: clamp(14px, 5vw, 22px); margin: 0 calc(var(--pad) * -1); padding: 0 var(--pad); overflow-x: auto; scrollbar-width: none; }
 .tt button { flex: none; min-height: 44px; color: var(--sub); font-size: 16px; text-align: center; white-space: nowrap; transition: color .2s var(--ease); }
 .tt span::after, .tabs span::after { content: attr(data-t); display: block; height: 0; overflow: hidden; visibility: hidden; font-weight: 700; }
 .tt [aria-pressed="true"], .tabs [aria-current] { color: var(--ink); font-weight: 700; }
+.tabs [aria-current] { color: var(--point); }
 .tt button:focus-visible, .tabs a:focus-visible { outline-offset: -3px; border-radius: 8px; }
-@media (hover: hover) { .tt button:hover, .tabs a:hover { color: var(--ink); } }
+@media (hover: hover) { .tt button:hover { color: var(--ink); } .tabs a:hover { color: var(--point); } }
 
 .hero button { position: relative; display: block; width: 100%; height: clamp(370px, calc(100svh - 316px), 620px); overflow: hidden; background: #ddd1cf; }
 .hero img { position: absolute; inset: 0; height: 100%; object-fit: cover; object-position: 50% 100%; }
@@ -88,18 +89,20 @@ main > .brands { margin-inline: var(--pad); }
 @media (hover: hover) { .more:hover { border-color: var(--ink); } }
 
 /* 실시간 리뷰: 숫자를 담은 흰 판이 흐르는 리뷰 사진 위로 내려와 있다.
-   이 화면에서 색을 쓰는 곳은 건수 칸과 별점뿐이다. 같은 색이라 숫자와 리뷰가 이어져 보인다 */
+   건수 칸과 별점이 같은 색이라 숫자와 리뷰가 이어져 보인다. 사진이 먼저 보이도록 판은 작게 둔다 */
 .rv { --w: 210px; --g: 4px; position: relative; margin-top: 60px; }
 .rvh { display: flex; align-items: center; justify-content: center; gap: .45em; font-size: clamp(16px, 4.7vw, 18px); }
-.rv .rvh { position: absolute; z-index: 2; left: 50%; top: 0; translate: -50% 0; padding: 0 20px 14px; border-radius: 0 0 24px 24px; background: #fff; }
-.rv .rvh::before, .rv .rvh::after { content: ""; position: absolute; top: 0; left: -23.5px; width: 24px; height: 24px; background: radial-gradient(circle at 0 100%, #0000 23.5px, #fff 24px); }
-.rv .rvh::after { left: auto; right: -23.5px; scale: -1 1; }
+.rv .rvh { position: absolute; z-index: 2; left: 50%; top: 0; translate: -50% 0; padding: 0 14px 9px; border-radius: 0 0 18px 18px; background: #fff; font-size: 14px; }
+.rv .rvh::before, .rv .rvh::after { content: ""; position: absolute; top: 0; left: -17.5px; width: 18px; height: 18px; background: radial-gradient(circle at 0 100%, #0000 17.5px, #fff 18px); }
+.rv .rvh::after { left: auto; right: -17.5px; scale: -1 1; }
 .rvh .n { display: flex; align-items: center; gap: .4em; }
 .dgs { display: flex; align-items: flex-end; gap: 3px; color: var(--point); font-size: clamp(28px, 8.2vw, 32px); font-weight: 800; letter-spacing: -.02em; line-height: 1.36; text-align: center; font-variant-numeric: tabular-nums; }
 .dg { width: .9em; height: 1.36em; overflow: hidden; border-radius: 9px; background: var(--point); color: #fff; }
 .dg > span { display: block; transition: transform 1.2s var(--ease) var(--d); }
 .on .dg > span { transform: translateY(calc(var(--n) * -1.36em)); }
 .cm { margin: 0 1px 0 2px; }
+.rv .dgs { gap: 2px; font-size: 21px; }
+.rv .dg { border-radius: 6px; }
 .flow { --from: 0; overflow: hidden; touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; }
 .flow:active { cursor: grabbing; }
 .track { display: flex; width: max-content; will-change: transform; }
@@ -183,7 +186,7 @@ main > .brands { margin-inline: var(--pad); }
 .foot button { min-height: 44px; margin-top: 6px; color: var(--sub); text-decoration: underline; text-underline-offset: 3px; }
 .tabbar { display: flex; max-width: var(--col); margin: 0 auto; }
 .tabbar a { flex: 1; min-height: 56px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 11px; color: var(--sub); }
-.tabbar [aria-current] { color: var(--ink); }
+.tabbar [aria-current] { color: var(--point); font-weight: 600; }
 .sheet { border-radius: 24px 24px 0 0; }
 .sheet .btn { border-radius: 27px; }
 .sheet::backdrop { background: rgb(30 30 32 / .38); }
@@ -235,15 +238,17 @@ main > .brands { margin-inline: var(--pad); }
   .wall { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
   .more { margin-top: 38px; }
   .rv { --w: 238px; --g: 6px; margin-top: 84px; }
-  .rvh { font-size: 28px; }
-  .rv .rvh { padding: 0 36px 22px; border-radius: 0 0 32px 32px; }
-  .rv .rvh::before, .rv .rvh::after { left: -31.5px; width: 32px; height: 32px; background: radial-gradient(circle at 0 100%, #0000 31.5px, #fff 32px); }
-  .rv .rvh::after { left: auto; right: -31.5px; }
-  .dgs { gap: 5px; font-size: 52px; }
-  .dg { border-radius: 14px; }
+  .rvh { font-size: 23px; }
+  .rv .rvh { padding: 0 22px 13px; border-radius: 0 0 24px 24px; font-size: 19px; }
+  .rv .rvh::before, .rv .rvh::after { left: -23.5px; width: 24px; height: 24px; background: radial-gradient(circle at 0 100%, #0000 23.5px, #fff 24px); }
+  .rv .rvh::after { left: auto; right: -23.5px; }
+  .dgs { gap: 4px; font-size: 40px; }
+  .dg { border-radius: 11px; }
+  .rv .dgs { gap: 3px; font-size: 31px; }
+  .rv .dg { border-radius: 9px; }
   .flow .rev button > :not(img) { margin-inline: 16px; }
   .rv .more { margin-top: 34px; }
-  .rv-top { padding: 64px var(--pad) 52px; }
+  .rv-top { padding: 52px var(--pad) 44px; }
   .deal { margin-top: 84px; padding-top: 52px; }
   .deal .top > span { font-size: 16px; }
   .rail > li { flex-basis: 30%; }
@@ -288,16 +293,18 @@ main > .brands { margin-inline: var(--pad); }
   .join dl div:first-child { border-top: 0; }
   .join dt small { display: block; margin-top: -2px; color: var(--sub); font-size: 12px; }
   .join dd { font-weight: 700; }
+  .join h2 em { color: var(--point); font-style: normal; }
   .join .btn { width: 100%; padding: 0 8px; border-radius: 24px; }
+  .join .btn:not(.got) { background: var(--point); color: #fff; box-shadow: none; }
   .join .txt { display: block; width: 100%; min-height: 40px; margin-bottom: -10px; color: var(--sub); font-size: 13px; text-align: center; }
   .hot { list-style: none; }
   .hot a { display: flex; align-items: center; gap: 10px; min-height: 36px; font-size: 14px; }
-  .hot b { width: 16px; font-weight: 700; }
+  .hot b { width: 16px; color: var(--point); font-weight: 700; }
   .hot a:hover, .hot [aria-current] { font-weight: 700; }
   .now button { display: block; width: 100%; }
   .now img { aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 14%; border-radius: 12px; background: var(--tile); }
   .now .nm { display: block; margin-top: 10px; color: var(--sub); font-size: 13px; }
-  .now b { display: block; font-size: 13px; font-weight: 700; }
+  .now b { display: block; color: var(--point); font-size: 13px; font-weight: 700; }
   .now s { margin-right: 6px; color: var(--sub); font-size: 12px; }
   .now strong { font-size: 18px; letter-spacing: -.03em; }
   .seen .hrt { display: none; }
