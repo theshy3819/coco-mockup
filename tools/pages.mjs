@@ -2,7 +2,7 @@
 // 쓰는 법: node tools/pages.mjs
 import { readFileSync, writeFileSync } from "node:fs";
 
-const ROOT = new URL("../", import.meta.url), V = 6;
+const ROOT = new URL("../", import.meta.url), V = 7;
 const MALL = "2ndcoco";
 const LOGO = readFileSync(new URL("tools/logo-path.txt", ROOT), "utf8").trim();   // 본명조 400 (SIL OFL) 윤곽선
 const NAV = [["index", "홈"], ["best", "Best select"], ["deal", "연말 특가"], ["content", "콘텐츠"], ["brand", "브랜드"], ["price", "가격대별"], ["review", "리뷰"]];
@@ -71,9 +71,8 @@ const PAGES = {
   ${head("콘텐츠", `사진을 누르면 입은 상품을 하나씩 볼 수 있어요${SAMPLE}`, tt("kinds", "콘텐츠 종류"))}
   <ul class="wall looks" id="contents"></ul>`],
   look: ["콘텐츠", `
-  <div class="lk"><header id="lkHead"></header><div class="lk-l"><figure id="lkShot"></figure>
-      <section class="sec others" aria-label="다른 콘텐츠"><ul class="rail" id="others"></ul></section></div>
-    <section id="lkInfo"></section><section id="lkTip"></section></div>`],
+  <h1 class="sr">콘텐츠</h1>
+  <div id="feed"></div>`],
   brand: ["브랜드", `
   ${head("브랜드별로 보기")}
   <div class="brands" id="brands"></div>
@@ -88,7 +87,7 @@ const PAGES = {
 };
 
 const page = (key, [name, main]) => `<!doctype html>
-<html lang="ko">
+<html lang="ko"${key === "look" ? ' class="feed"' : ""}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -112,7 +111,7 @@ const page = (key, [name, main]) => `<!doctype html>
     <p class="app-p"><span id="appTxt"></span><button id="install">앱 설치</button></p></div>
   <form class="find" action="best.html" role="search" data-icon="search"><input type="search" name="q" placeholder="찾는 상품이 있나요?" aria-label="상품 검색" enterkeyhint="search" autocomplete="off"></form>
   <div class="bar"><nav class="tabs" aria-label="진열 페이지">${NAV.map(([k, n]) => `<a href="${k}.html"${k === (key === "look" ? "content" : key) ? ' aria-current="page"' : ""}><span data-t="${n}">${n}</span></a>`).join("")}</nav>
-    <button class="ib" data-icon="bag" data-soon aria-label="장바구니"></button></div>
+    ${key === "look" ? '<button class="ib seek" data-icon="search" aria-label="검색창 열기" aria-expanded="false"></button>' : ""}<button class="ib" data-icon="bag" data-soon aria-label="장바구니"></button></div>
 </header>
 <main>${main}
 </main>

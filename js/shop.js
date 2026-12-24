@@ -121,11 +121,8 @@
       wall.innerHTML = l.map(x => look(x, 0, true)).join(""); if (tap) { fresh(wall); keep("t", KINDS[n] || "all"); } };
     const on = names.find(n => KINDS[n] && KINDS[n] === ask.get("t")) || names[0]; tabs("#kinds", names, on, draw); draw(on);
   }
-  // 상세 화면 아래의 작은 사진들: 지금 보는 것과 같은 종류
-  if (PAGE === "look") put("#others", of((LOOKS.find(l => l.id === ask.get("id")) || LOOKS[0]).kind), l => `<li><a href="look.html?id=${l.id}" data-look="${l.id}" aria-label="${l.title}"><img src="assets/look-${l.id}-t.webp" alt="" width="270" height="360"></a></li>`);
   const sums = () => $$("[data-set]").forEach(el => { const s = el.dataset.set.split(" ").reduce((a, id) => a + byId(id).price, 0), c = COCO.S.coupon ? Math.min(Math.floor(s * R.couponRate / 10) * 10, R.couponMax) : 0; el.textContent = won(s - c); });
 
-  Object.assign(COCO, { brandOf, sums });   // 콘텐츠 상세(js/look.js)에서도 쓴다
 
   /* ---------- 연말 특가 ---------- */
   const DEALS = P.filter(p => p.orig).sort((a, b) => a.price / a.orig - b.price / b.orig);
@@ -167,6 +164,7 @@
     el.addEventListener("click", e => { if (skip) { e.preventDefault(); e.stopPropagation(); } }, true);
     el.addEventListener("dragstart", e => e.preventDefault()); };
   $$(".tabs, .tt").forEach(el => swipe(el));
+  Object.assign(COCO, { sums, swipe });   // 콘텐츠 상세(js/look.js)에서도 쓴다
   const ends = $$(".rail").map(rail => { const sec = rail.closest(".sec"), go = $$("[data-go]", sec), dots = $(".dots", sec), size = rail.children.length, max = () => rail.scrollWidth - rail.clientWidth, mid = rail.classList.contains("mid");
     // 가운데 맞춤 줄에서 k번째 사진이 가운데 오는 위치
     const spot = k => { const c = rail.children[k]; return mid ? Math.min(Math.max(c.offsetLeft - rail.offsetLeft - (rail.clientWidth - c.offsetWidth) / 2, 0), max()) : max() * k / (size - 1); };

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko">
+<html lang="ko" class="feed">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" media="print" onload="this.media='all'" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="css/base.css?v=3">
-<link rel="stylesheet" href="css/shop.css?v=6">
+<link rel="stylesheet" href="css/shop.css?v=7">
 </head>
 <body data-page="look">
 <div class="shell">
@@ -23,12 +23,11 @@
     <p class="app-p"><span id="appTxt"></span><button id="install">앱 설치</button></p></div>
   <form class="find" action="best.html" role="search" data-icon="search"><input type="search" name="q" placeholder="찾는 상품이 있나요?" aria-label="상품 검색" enterkeyhint="search" autocomplete="off"></form>
   <div class="bar"><nav class="tabs" aria-label="진열 페이지"><a href="index.html"><span data-t="홈">홈</span></a><a href="best.html"><span data-t="Best select">Best select</span></a><a href="deal.html"><span data-t="연말 특가">연말 특가</span></a><a href="content.html" aria-current="page"><span data-t="콘텐츠">콘텐츠</span></a><a href="brand.html"><span data-t="브랜드">브랜드</span></a><a href="price.html"><span data-t="가격대별">가격대별</span></a><a href="review.html"><span data-t="리뷰">리뷰</span></a></nav>
-    <button class="ib" data-icon="bag" data-soon aria-label="장바구니"></button></div>
+    <button class="ib seek" data-icon="search" aria-label="검색창 열기" aria-expanded="false"></button><button class="ib" data-icon="bag" data-soon aria-label="장바구니"></button></div>
 </header>
 <main>
-  <div class="lk"><header id="lkHead"></header><div class="lk-l"><figure id="lkShot"></figure>
-      <section class="sec others" aria-label="다른 콘텐츠"><ul class="rail" id="others"></ul></section></div>
-    <section id="lkInfo"></section><section id="lkTip"></section></div>
+  <h1 class="sr">콘텐츠</h1>
+  <div id="feed"></div>
 </main>
 <footer class="foot"><svg class="logo" viewBox="0 -81 408 83" fill="currentColor" role="img" aria-label="2ndcoco"><use href="#lg"/></svg>
   <p>전 상품 무료배송, 결제 후 2~3영업일 안에 출고</p>
@@ -57,8 +56,8 @@
 </div>
 <script src="js/data.js?v=4"></script>
 <script src="js/app.js?v=3"></script>
-<script src="js/looks.js?v=6"></script>
-<script src="js/shop.js?v=6"></script>
-<script src="js/look.js?v=6"></script>
+<script src="js/looks.js?v=7"></script>
+<script src="js/shop.js?v=7"></script>
+<script src="js/look.js?v=7"></script>
 </body>
 </html>
