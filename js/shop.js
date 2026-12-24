@@ -107,8 +107,8 @@
   };
   $$(".flow").forEach(f => flow(f, 36));
 
-  /* ---------- 콘텐츠: 스타일 태그와 Celeb style. 자료는 js/looks.js에 있고, 누르면 착장 정보로 간다 ---------- */
-  const of = k => LOOKS.filter(l => l.kind === k), pill = `<i>착장 정보 보기${next}</i>`;
+  /* ---------- 콘텐츠: 스타일 태그와 Celeb style. 자료는 js/looks.js에 있고, 누르면 상세 화면으로 간다 ---------- */
+  const of = k => LOOKS.filter(l => l.kind === k), pill = `<i>상품 보기${next}</i>`;
   // 홈의 셀러브리티 줄은 대표 상품과 가격을, 모아보기는 사진이 잘 보이게 제목만 적는다
   const look = (l, _, brief) => { const pid = l.items[0][0], celeb = l.kind === "celeb";
     return `<li><a href="look.html?id=${l.id}"><img src="assets/${l.kind}-${l.id}.webp" alt="${l.card}" width="900" height="1200" loading="lazy">${celeb ? `<span class="who">${star}${l.who}</span>` : ""}<span class="over">${celeb

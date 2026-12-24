@@ -7,7 +7,7 @@
 
 - 진열 페이지: `best` / `deal` / `content` / `brand` / `price` / `review` (`.html`)
 - 콘텐츠: `content.html`에 스타일 태그와 Celeb style을 모아 두고, `look.html?id=`에서 하나씩 위아래로 넘겨 본다. 사진 속 점은 입은 방법을, 사진 아래 줄은 상품과 가격을 보여 준다. 예전 주소 `style.html`, `celeb.html`은 콘텐츠로 넘어간다.
-- 콘텐츠 자료(제목, 점 위치, 착장 정보): `js/looks.js`, 상세 화면 동작: `js/look.js`
+- 콘텐츠 자료(제목, 점 위치, 입는 방법): `js/looks.js`, 상세 사진은 네모(1:1) `assets/look-*.webp`, 상세 화면 동작: `js/look.js`
 - 위 페이지는 손으로 고치지 않는다. `tools/pages.mjs`를 고친 뒤 `node tools/pages.mjs`로 다시 만든다.
 - 동작과 진열 자료(브랜드, 리뷰): `js/shop.js`, 스타일: `css/shop.css`
 - 샘플 상품과 혜택 규칙: `js/data.js`, 공통 동작: `js/app.js`, 공통 스타일: `css/base.css`

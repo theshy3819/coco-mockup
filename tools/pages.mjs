@@ -2,7 +2,7 @@
 // 쓰는 법: node tools/pages.mjs
 import { readFileSync, writeFileSync } from "node:fs";
 
-const ROOT = new URL("../", import.meta.url), V = 7;
+const ROOT = new URL("../", import.meta.url), V = 8;
 const MALL = "2ndcoco";
 const LOGO = readFileSync(new URL("tools/logo-path.txt", ROOT), "utf8").trim();   // 본명조 400 (SIL OFL) 윤곽선
 const NAV = [["index", "홈"], ["best", "Best select"], ["deal", "연말 특가"], ["content", "콘텐츠"], ["brand", "브랜드"], ["price", "가격대별"], ["review", "리뷰"]];

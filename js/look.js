@@ -5,38 +5,37 @@
   const hover = matchMedia("(hover: hover)"), calm = matchMedia("(prefers-reduced-motion: reduce)");
   const svg = (d, s = 18) => `<svg viewBox="0 0 24 24" width="${s}" height="${s}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
   const tag = svg('<path d="M3.500 11.500V4.500a1 1 0 0 1 1-1h7l9 9-8 8z"/><circle cx="8" cy="8" r="1.300" fill="currentColor"/>'), up = svg('<path d="m5 15 7-7 7 7"/>', 20), down = svg('<path d="m5 9 7 7 7-7"/>', 20);
-  const heart = svg('<path d="M12 20s-7.500-4.600-7.500-10A4.200 4.200 0 0 1 12 7.400 4.200 4.200 0 0 1 19.500 10c0 5.400-7.500 10-7.500 10z"/>', 21), close = svg('<path d="m6 6 12 12M18 6 6 18"/>', 22);
-  const how = ([, , , size, way]) => `<span class="way">${size ? `<i>${size} 착용</i>` : ""}${way}</span>`;
+  const heart = svg('<path d="M12 20s-7.500-4.600-7.500-10A4.200 4.200 0 0 1 12 7.400 4.200 4.200 0 0 1 19.500 10c0 5.400-7.500 10-7.500 10z"/>', 21);
+  const how = ([, , , way]) => `<span class="way">${way}</span>`;
   const thumb = p => `<img src="${p.img}" alt="" width="900" height="900" loading="lazy">`;
-  const fit = l => `<dl>${["키", "상의", "하의", "신발"].map((n, i) => `<div><dt>${n}</dt><dd class="num">${l.fit[i]}</dd></div>`).join("")}</dl>`;
   const set = l => `<button class="btn set" data-soon>${l.items.length}개 함께 담기 <span class="num" data-set="${l.items.map(i => i[0]).join(" ")}"></span></button>`;
 
   feed.innerHTML = all.map((l, n) => {
     const order = l.items.map((it, i) => [it[2], i]).sort((a, b) => a[0] - b[0]).map(x => x[1]);   // 점은 위에서 아래 순서로 나타난다
-    return `<article class="lk" data-id="${l.id}" aria-label="${l.title}">
-      <div class="stage"><img class="bg" src="assets/look-${l.id}-t.webp" alt="" aria-hidden="true" width="270" height="360">
-        <div class="pic"><img src="assets/look-${l.id}.webp" alt="${l.cut}" width="1080" height="1440" loading="lazy" draggable="false">
+    return `<article class="lk" data-id="${l.id}" aria-label="${l.title}"><div class="lkin">
+      <div class="stage"><img class="bg" src="assets/look-${l.id}-t.webp?v=2" alt="" aria-hidden="true" width="270" height="270">
+        <div class="pic"><img src="assets/look-${l.id}.webp?v=2" alt="${l.cut}" width="1080" height="1080" loading="lazy" draggable="false">
           ${l.items.map(([id, x, y], i) => `<button class="dot" data-i="${i}" style="left:${x}%;top:${y}%;--d:${order.indexOf(i) * 90 + 120}ms" aria-label="${byId(id).name} 입은 방법" aria-expanded="false"></button>`).join("")}</div>
         <svg class="leads" aria-hidden="true"></svg>
         ${l.items.map((it, i) => `<button class="tip" data-i="${i}" data-open="${it[0]}"><b>${byId(it[0]).name}</b>${how(it)}</button>`).join("")}
         <a class="chip" href="content.html?t=${l.kind}">${l.kind === "celeb" ? `<b>${l.who}</b><small>샘플</small>` : "<b>스타일 태그</b>"}</a>
         <button class="like hrt" data-wish="look-${l.id}" aria-pressed="${!!(COCO.S.wish || {})["look-" + l.id]}" aria-label="${l.title} 찜하기">${heart}</button>
         <button class="every" aria-pressed="false">${tag}<span></span></button></div>
-      <div class="about"><div class="steps"><span class="num">${n + 1} / ${all.length}</span><button data-step="-1" aria-label="이전 콘텐츠"${n ? "" : " disabled"}>${up}</button><button data-step="1" aria-label="다음 콘텐츠"${n < all.length - 1 ? "" : " disabled"}>${down}</button></div>
-        <div><h2>${l.title}</h2>${l.when ? `<small>${l.when}</small>` : ""}</div><button class="fitb" aria-haspopup="dialog">착장 정보</button>
-        <div class="desc"><p>${l.lead}</p><h3>착장 정보<small>샘플</small></h3>${fit(l)}<div class="adv"><h3>이렇게 입어 보세요</h3><p>${l.tip}</p></div></div>${set(l)}</div>
+      <div class="about"><div class="ttl"><div class="steps"><span class="num">${n + 1} / ${all.length}</span><button data-step="-1" aria-label="이전 콘텐츠"${n ? "" : " disabled"}>${up}</button><button data-step="1" aria-label="다음 콘텐츠"${n < all.length - 1 ? "" : " disabled"}>${down}</button></div>
+          <div><h2>${l.title}</h2>${l.when ? `<small>${l.when}</small>` : ""}</div><button class="both" data-soon>${l.items.length}개 담기</button></div>
+        <div class="desc"><p>${l.lead}</p><div class="adv"><h3>이렇게 입어 보세요</h3><p>${l.tip}</p></div></div>${set(l)}</div>
       <ul class="strip" aria-label="사진 속 상품">${l.items.map(([id], i) => { const p = byId(id); return `<li data-i="${i}"><button data-open="${id}">${thumb(p)}<span><b>${p.name}</b><span class="price" data-price="${id}">${price(p)}</span></span></button></li>`; }).join("")}</ul>
-    </article>`; }).join("");
-  document.body.insertAdjacentHTML("beforeend", '<dialog class="sheet fit" aria-labelledby="fitT"></dialog>');
-  const sheet = $(".fit");
-
+    </div></article>`; }).join("");
   /* ---------- 한 화면: 점, 이름표, 상품 줄 ---------- */
   const views = $$(".lk", feed).map((el, n) => {
-    const look = all[n], stage = $(".stage", el), tips = $$(".tip", el), dots = $$(".dot", el), cards = $$(".strip li", el), strip = $(".strip", el), key = $(".every", el), fixed = [$(".chip", el), $(".like", el), key];
+    const look = all[n], stage = $(".stage", el), pic = $(".pic", el), tips = $$(".tip", el), dots = $$(".dot", el), cards = $$(".strip li", el), strip = $(".strip", el), key = $(".every", el), fixed = [$(".chip", el), $(".like", el), key];
     let open = new Set(), every = false;
     const place = () => {
-      const W = stage.clientWidth, H = stage.clientHeight, gap = 10, pw = H * .75, lines = []; if (!W) return;
-      const at = look.items.map(([, x, y]) => [(W - pw) / 2 + x / 100 * pw, y / 100 * H]), on = i => every || open.has(i);
+      const W = stage.clientWidth, H = stage.clientHeight, gap = 10, lines = []; if (!W) return;
+      // 사진은 네모다. 칸이 조금 낮으면 점이 잘리지 않는 쪽으로 위아래를 살짝 자르고, 많이 낮으면 사진을 줄여 양옆을 흐린 사진으로 채운다
+      const pw = Math.min(W, H * 1.13), px = (W - pw) / 2, ys = look.items.map(i => i[2] / 100 * pw), py = Math.max(Math.min(0, Math.max((H - pw) * .3, 20 - Math.min(...ys)), H - 20 - Math.max(...ys)), H - pw);
+      pic.style.cssText = `left:${px}px;top:${py}px;width:${pw}px;height:${pw}px`;
+      const at = look.items.map(([, x], i) => [px + x / 100 * pw, py + ys[i]]), on = i => every || open.has(i);
       stage.classList.toggle("whole", every); key.setAttribute("aria-pressed", every); $("span", key).textContent = every ? "접기" : "모두 보기";
       tips.forEach((t, i) => { t.classList.toggle("on", on(i)); dots[i].classList.toggle("on", on(i)); dots[i].setAttribute("aria-expanded", on(i)); cards[i].classList.toggle("on", !every && open.has(i)); });
       const [chip, like, foot] = fixed.map(f => ({ l: f.offsetLeft, t: f.offsetTop, r: f.offsetLeft + f.offsetWidth, b: f.offsetTop + f.offsetHeight }));
@@ -110,22 +109,19 @@
   feed.addEventListener("click", e => { if (skip) { e.preventDefault(); e.stopPropagation(); } }, true);
   feed.addEventListener("dragstart", e => e.preventDefault());
 
-  // 처음 들어오면 한 번 살짝 들려 다음 콘텐츠가 있다는 것을 알려 준다
-  const SEEN = "coco_feed"; let known = false; try { known = !!sessionStorage.getItem(SEEN); } catch {}
-  function done() { known = true; feed.classList.remove("nudge"); try { sessionStorage.setItem(SEEN, "1"); } catch {} }
-  feed.addEventListener("animationend", e => { if (e.animationName === "nudge") done(); });
+  // 처음 들어오면 사진 위에 넘기는 방법을 잠깐 띄우고, 화면을 살짝 들어 다음 콘텐츠를 보여 준다. 만지면 바로 사라진다
+  const SEEN = "coco_swipe"; let known = false, hint = null, gone = 0; try { known = !!sessionStorage.getItem(SEEN); } catch {}
+  function done() { known = true; clearTimeout(gone); feed.classList.remove("nudge"); if (hint) { const h = hint; hint = null; h.classList.remove("on"); setTimeout(() => h.remove(), 400); } try { sessionStorage.setItem(SEEN, "1"); } catch {} }
+  const teach = () => { if (known || $("dialog[open]") || cur !== first) return;
+    $(".stage", views[cur].el).insertAdjacentHTML("beforeend", `<div class="hint" role="status"><span class="way2" aria-hidden="true">${up}<i></i>${down}</span><b>${hover.matches ? "위아래로 넘겨 보세요" : "위아래로 스와이프해 보세요"}</b></div>`);
+    hint = $(".hint", feed); hint.offsetWidth; hint.classList.add("on"); if (!calm.matches && cur < last) feed.classList.add("nudge"); gone = setTimeout(done, 3200); };
 
-  /* ---------- 착장 정보 창(휴대폰), 접힌 검색창 ---------- */
-  feed.addEventListener("click", e => { if (!e.target.closest(".fitb")) return; const l = views[cur].look;
-    sheet.innerHTML = `<div class="top"><h2 id="fitT">착장 정보<small>샘플</small></h2><button class="ib" data-shut aria-label="닫기">${close}</button></div>${fit(l)}
-      <ul>${l.items.map(it => { const p = byId(it[0]); return `<li><button data-open="${p.id}">${thumb(p)}<span><b>${p.name}</b>${how(it)}</span></button></li>`; }).join("")}</ul><h3>이렇게 입어 보세요</h3><p>${l.tip}</p>${set(l)}`;
-    sums(); sheet.showModal(); });
-  sheet.addEventListener("click", e => { if (e.target === sheet || e.target.closest("[data-shut]")) sheet.close(); });
+  /* ---------- 접힌 검색창 ---------- */
   const seek = $(".seek"), find = $(".find");
   seek.addEventListener("click", () => { const on = root.classList.toggle("seeking"); seek.setAttribute("aria-expanded", on); if (on) $("input", find).focus({ preventScroll: true }); });
 
   history.scrollRestoration = "manual"; tall = step();
   const first = Math.max(all.findIndex(l => l.id === new URLSearchParams(location.search).get("id")), 0);
   jump(first, false); arrive(first); sums(); document.fonts.ready.then(() => views.forEach(v => v.place()));
-  addEventListener("load", () => { jump(cur, false); if (!known && !calm.matches && cur < last) setTimeout(() => { if (!known && !$("dialog[open]") && cur === first) feed.classList.add("nudge"); }, 1500); });
+  addEventListener("load", () => { jump(cur, false); setTimeout(teach, 600); });
 })();
